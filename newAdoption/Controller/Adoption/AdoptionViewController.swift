@@ -17,6 +17,7 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
     var selectedButton: UIButton?
     var pets: [Cat] = []
     var filteredPets: [Cat] = []
+    var addLineView: AddLineView?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -27,11 +28,8 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         adoptionTopView.delegate = self
         headerView.delegate = self
         
+        setupAddLineView()
         loadCatsDataAPI()
-    }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
     }
     
     func filterPets(by category: ButtonType, value: String) {
@@ -199,6 +197,42 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         sender.backgroundColor = UIColor.systemGray2
         selectedButton = sender
     }
+    
+    func setupAddLineView() {
+        let backgroundView = UIView()
+        backgroundView.backgroundColor = UIColor.black.withAlphaComponent(0.5)
+        backgroundView.frame = self.view.bounds
+        self.view.addSubview(backgroundView)
+        
+        addLineView = AddLineView.fromNib()
+        
+        guard let addLineView = addLineView else {
+            return
+        }
+
+        addLineView.translatesAutoresizingMaskIntoConstraints = false
+        self.view.addSubview(addLineView)
+        
+        NSLayoutConstraint.activate([
+            addLineView.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
+            addLineView.centerYAnchor.constraint(equalTo: self.view.centerYAnchor),
+            addLineView.widthAnchor.constraint(equalToConstant: 300),
+            addLineView.heightAnchor.constraint(equalToConstant: 320)
+        ])
+        
+        // Disable user interaction with the tab bar
+        self.tabBarController?.tabBar.isUserInteractionEnabled = false
+        
+        addLineView.closeButtonTapped = { [weak self] in
+            addLineView.removeFromSuperview()
+            backgroundView.removeFromSuperview()
+            self?.addLineView = nil
+            
+            // Re-enable user interaction with the tab bar
+            self?.tabBarController?.tabBar.isUserInteractionEnabled = true
+        }
+    }
+
     
     func loadCatsDataAPI() {
         APIService.shared.getCatsAPI { [weak self] (cats, error) in
