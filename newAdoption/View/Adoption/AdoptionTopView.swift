@@ -81,8 +81,6 @@ class AdoptionTopView: UIView{
         }
         
         self.images = imageLinks.map { $0.image }
-        self.setupScrollView()
-        self.setupPageControl()
 
         for (index, cat) in selectedCats.enumerated() {
             guard let imageUrl = cat.imageUrl, let url = URL(string: imageUrl) else {
@@ -108,6 +106,7 @@ class AdoptionTopView: UIView{
     }
 
     private func setupScrollView() {
+        timer?.invalidate()
         scrollView = UIScrollView(frame: self.bounds)
 
         scrollView.isPagingEnabled = true
