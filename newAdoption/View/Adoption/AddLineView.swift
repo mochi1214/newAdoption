@@ -24,7 +24,14 @@ class AddLineView: UIView, NibLoadable {
         addFriendButton.layer.cornerRadius = 10
         addFriendButton.clipsToBounds = true
         
-        addFriendButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 17)
+        addFriendButton.titleLabel?.font = UIFont.boldSystemFont(ofSize: 19)
+        
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: UIFont.boldSystemFont(ofSize: 14)
+        ]
+
+        let attributedTitle = NSAttributedString(string: "下次再說", attributes: attributes)
+        closeButton.setAttributedTitle(attributedTitle, for: .normal)
         
         self.layer.cornerRadius = 10
         self.clipsToBounds = true
