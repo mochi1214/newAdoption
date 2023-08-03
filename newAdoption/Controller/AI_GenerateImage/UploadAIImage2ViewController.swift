@@ -1,0 +1,62 @@
+//
+//  UploadAIImage2ViewController.swift
+//  pet_Adoption
+//
+//  Created by 吳佳臻 on 2023/7/20.
+//
+
+import UIKit
+
+class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        self.title = "領養"
+    }
+    
+    @IBAction func clickUpload(_ sender: UIButton) {
+        openImagePicker()
+    }
+    
+    func openImagePicker() {
+        let pickerController = UIImagePickerController()
+        pickerController.delegate = self
+        let alertController = UIAlertController(title: "選擇圖片", message: "從以下選項選擇一個", preferredStyle: .actionSheet)
+        let cameraAction = UIAlertAction(title: "相機", style: .default) { (action) in
+            pickerController.sourceType = .camera
+            self.present(pickerController, animated: true, completion: nil)
+        }
+        let photosLibraryAction = UIAlertAction(title: "相簿", style: .default) { (action) in
+            pickerController.sourceType = .photoLibrary
+            self.present(pickerController, animated: true, completion: nil)
+        }
+        let cancelAction = UIAlertAction(title: "取消", style: .cancel, handler: nil)
+        alertController.addAction(cameraAction)
+        alertController.addAction(photosLibraryAction)
+        alertController.addAction(cancelAction)
+        present(alertController, animated: true, completion: nil)
+    }
+        
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true, completion: nil)
+    }
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        picker.dismiss(animated: true, completion: nil)
+
+        guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else {
+            return
+        }
+
+        let storyboard = UIStoryboard(name: "selectPhotos", bundle: nil)
+        guard let nextViewController = storyboard.instantiateViewController(identifier: "AIGenerateViewController") as? AIGenerateViewController else {
+            return
+        }
+
+        nextViewController.selectedImage = image
+
+        self.navigationController?.pushViewController(nextViewController, animated: true)
+    }
+
+}
