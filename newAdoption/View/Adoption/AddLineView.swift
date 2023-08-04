@@ -45,6 +45,8 @@ class AddLineView: UIView, NibLoadable {
         
         if UIApplication.shared.canOpenURL(url) {
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            
+            UserDefaults.standard.set(true, forKey: "didClickAddFriendButton")
         } else {
             print("Cannot open LINE")
         }

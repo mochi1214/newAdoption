@@ -100,7 +100,11 @@ class selectAIImagesView: UIView {
             if imageView != imageView1 {
                         
                 let button = UIButton(type: .custom)
-                button.setImage(UIImage(systemName: "circle"), for: .normal)
+                if let image = UIImage(named: "circle2") {
+                    let largeImage = image.withRenderingMode(.alwaysTemplate)
+                    button.setImage(largeImage, for: .normal)
+                }
+                button.contentMode = .scaleAspectFit
                 button.tintColor = UIColor(hex: "31BEA6")
                 button.addTarget(self, action: #selector(didTapSelectButton(_:)), for: .touchUpInside)
                 button.translatesAutoresizingMaskIntoConstraints = false
@@ -113,36 +117,44 @@ class selectAIImagesView: UIView {
                 NSLayoutConstraint.activate([
                     button.trailingAnchor.constraint(equalTo: imageView!.trailingAnchor, constant: -5),
                     button.topAnchor.constraint(equalTo: imageView!.topAnchor, constant: 5),
-                    button.widthAnchor.constraint(equalToConstant: 25),
-                    button.heightAnchor.constraint(equalToConstant: 25),
+                    button.widthAnchor.constraint(equalToConstant: 30),
+                    button.heightAnchor.constraint(equalToConstant: 30),
                 ])
             }
         }
     }
+
     
     @objc private func didTapSelectButton(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected = false
-            let image = UIImage(systemName: "circle")
-            let resizedImage = image?.resizableImage(withCapInsets: UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0), resizingMode: .stretch)
-            sender.setImage(resizedImage, for: .normal)
+            if let image = UIImage(named: "circle2") {
+                let largeImage = image.withRenderingMode(.alwaysTemplate)
+                sender.setImage(largeImage, for: .normal)
+            }
+            sender.tintColor = UIColor(hex: "31BEA6")
             submitButton.backgroundColor = UIColor.opaqueSeparator
         } else {
             for button in selectButtons {
                 button.isSelected = false
-                let image = UIImage(systemName: "circle")
-                let resizedImage = image?.resizableImage(withCapInsets: UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0), resizingMode: .stretch)
-                button.setImage(resizedImage, for: .normal)
+                if let image = UIImage(named: "circle2") {
+                    let largeImage = image.withRenderingMode(.alwaysTemplate)
+                    button.setImage(largeImage, for: .normal)
+                }
+                button.tintColor = UIColor(hex: "31BEA6")
                 submitButton.backgroundColor = UIColor.opaqueSeparator
             }
-            
+
             sender.isSelected = true
-            let selectedImage = UIImage(named: "checkCircle")
-            let resizedSelectedImage = selectedImage?.resizableImage(withCapInsets: UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0), resizingMode: .stretch)
-            sender.setImage(resizedSelectedImage, for: .selected)
+            if let selectedImage = UIImage(named: "checkCircle") {
+                let originalImage = selectedImage.withRenderingMode(.alwaysOriginal)
+                sender.setImage(originalImage, for: .selected)
+            }
+            sender.tintColor = UIColor(hex: "31BEA6")
             submitButton.backgroundColor = UIColor(hex: "60BBA7")
         }
     }
+
 
 }
 

@@ -245,9 +245,9 @@
 				11B3977F2A7B970800C70499 /* WebView */,
 				11B397812A7B970800C70499 /* Adoption */,
 				11B397852A7B970800C70499 /* LaunchScreen.storyboard */,
+				11B3978C2A7B970800C70499 /* selectPhotos.storyboard */,
 				11B397872A7B970800C70499 /* Main.storyboard */,
 				11B397892A7B970800C70499 /* YoutubeVideo */,
-				11B3978C2A7B970800C70499 /* selectPhotos.storyboard */,
 				11B3978D2A7B970800C70499 /* AI_GenerateImage */,
 			);
 			path = View;

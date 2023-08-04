@@ -28,9 +28,14 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         adoptionTopView.delegate = self
         headerView.delegate = self
         
-        setupAddLineView()
+        let didClickAddFriendButton = UserDefaults.standard.bool(forKey: "didClickAddFriendButton")
+
+        if !didClickAddFriendButton {
+            setupAddLineView()
+        }
         loadCatsDataAPI()
     }
+
     
     func filterPets(by category: ButtonType, value: String) {
         switch category {
