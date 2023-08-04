@@ -7,3 +7,10 @@ xcuserdata/
 
 *.plist
 **/Config.plist
+
+# Ignore Google Service info
+**/GoogleService-Info.plist
+
+# CocoaPods
+*.xcworkspace
+Pods/
