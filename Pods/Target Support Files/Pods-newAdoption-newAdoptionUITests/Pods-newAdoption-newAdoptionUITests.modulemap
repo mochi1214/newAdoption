@@ -1,6 +1,0 @@
-framework module Pods_newAdoption_newAdoptionUITests {
-  umbrella header "Pods-newAdoption-newAdoptionUITests-umbrella.h"
-
-  export *
-  module * { export * }
-}
