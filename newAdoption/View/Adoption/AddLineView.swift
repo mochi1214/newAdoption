@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseAnalytics
 
 class AddLineView: UIView, NibLoadable {
 
@@ -47,6 +48,8 @@ class AddLineView: UIView, NibLoadable {
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
             
             UserDefaults.standard.set(true, forKey: "didClickAddFriendButton")
+            
+            Analytics.logEvent("add_friend_clicked", parameters: nil)
         } else {
             print("Cannot open LINE")
         }
@@ -54,6 +57,7 @@ class AddLineView: UIView, NibLoadable {
     }
     
     @IBAction func clickcloseButton(_ sender: UIButton) {
+        Analytics.logEvent("cancel_add_friend_clicked", parameters: nil)
         closeButtonTapped?()
     }
     

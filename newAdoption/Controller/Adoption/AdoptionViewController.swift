@@ -7,6 +7,7 @@
 
 import UIKit
 import Kingfisher
+import FirebaseAnalytics
 
 class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, AdoptionHeaderViewDelegate {
     
@@ -62,18 +63,32 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
             navigationController?.pushViewController(viewController, animated: true)
         }
     }
-    
+
     func didTapButton(type: ButtonType) {
+        var eventName: String
         switch type {
         case .all:
+            eventName = "click_all"
             filteredPets = pets
             DispatchQueue.main.async {
                 self.tableView.reloadData()
             }
-        default:
+        case .color:
+            eventName = "click_color"
+            createAlertController(for: type)
+        case .age:
+            eventName = "click_age"
+            createAlertController(for: type)
+        case .personality:
+            eventName = "click_personality"
+            createAlertController(for: type)
+        case .region:
+            eventName = "click_region"
             createAlertController(for: type)
         }
+        Analytics.logEvent(eventName, parameters: nil)
     }
+
     
     func createAlertController(for type: ButtonType) {
         var titleText: String
@@ -225,7 +240,6 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
             addLineView.heightAnchor.constraint(equalToConstant: 320)
         ])
         
-        // Disable user interaction with the tab bar
         self.tabBarController?.tabBar.isUserInteractionEnabled = false
         
         addLineView.closeButtonTapped = { [weak self] in
@@ -233,7 +247,6 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
             backgroundView.removeFromSuperview()
             self?.addLineView = nil
             
-            // Re-enable user interaction with the tab bar
             self?.tabBarController?.tabBar.isUserInteractionEnabled = true
         }
     }

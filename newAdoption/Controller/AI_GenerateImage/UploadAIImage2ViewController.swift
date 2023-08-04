@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseAnalytics
 
 class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
 
@@ -16,6 +17,7 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
     }
     
     @IBAction func clickUpload(_ sender: UIButton) {
+        Analytics.logEvent("upload_Image_clicked", parameters: nil)
         openImagePicker()
     }
     
