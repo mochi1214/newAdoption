@@ -52,6 +52,7 @@
 		11B397D82A7BA12400C70499 /* AddLineView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 11B397D72A7BA12400C70499 /* AddLineView.xib */; };
 		11B397DB2A7BA14000C70499 /* AddLineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397DA2A7BA14000C70499 /* AddLineView.swift */; };
 		11B397DD2A7BA82A00C70499 /* NibLoadable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397DC2A7BA82A00C70499 /* NibLoadable.swift */; };
+		11B397E12A7CF06000C70499 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 11B397E02A7CF06000C70499 /* GoogleService-Info.plist */; };
 		9076EFB38A76208521368BB5 /* Pods_newAdoption_newAdoptionUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C62DC71742B980339BA4B37 /* Pods_newAdoption_newAdoptionUITests.framework */; };
 		AB24F85BA75DD952A8DF58D4 /* Pods_newAdoptionTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8958253AED931B9C83EB682D /* Pods_newAdoptionTests.framework */; };
 		B4662844C3E35F39305CA72D /* Pods_newAdoption.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 16CC651D2FA718DE93677C5D /* Pods_newAdoption.framework */; };
@@ -126,6 +127,7 @@
 		11B397D72A7BA12400C70499 /* AddLineView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddLineView.xib; sourceTree = "<group>"; };
 		11B397DA2A7BA14000C70499 /* AddLineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLineView.swift; sourceTree = "<group>"; };
 		11B397DC2A7BA82A00C70499 /* NibLoadable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NibLoadable.swift; sourceTree = "<group>"; };
+		11B397E02A7CF06000C70499 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Desktop/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		16CC651D2FA718DE93677C5D /* Pods_newAdoption.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_newAdoption.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1C62DC71742B980339BA4B37 /* Pods_newAdoption_newAdoptionUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_newAdoption_newAdoptionUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		2C690260F98DEE1595C429D9 /* Pods-newAdoption-newAdoptionUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoption-newAdoptionUITests.release.xcconfig"; path = "Target Support Files/Pods-newAdoption-newAdoptionUITests/Pods-newAdoption-newAdoptionUITests.release.xcconfig"; sourceTree = "<group>"; };
@@ -351,6 +353,7 @@
 			children = (
 				11B397A72A7B970800C70499 /* Assets.xcassets */,
 				11B397A82A7B970800C70499 /* Config.plist */,
+				11B397E02A7CF06000C70499 /* GoogleService-Info.plist */,
 				11B397A92A7B970800C70499 /* Info.plist */,
 			);
 			path = Resources;
@@ -496,6 +499,7 @@
 				11B397D52A7B970800C70499 /* Config.plist in Resources */,
 				11B397D42A7B970800C70499 /* Assets.xcassets in Resources */,
 				11B397AE2A7B970800C70499 /* CatsData2.json in Resources */,
+				11B397E12A7CF06000C70499 /* GoogleService-Info.plist in Resources */,
 				11B397BE2A7B970800C70499 /* YoutubeVideoTableViewCell.xib in Resources */,
 				11B397B82A7B970800C70499 /* WKWebView.storyboard in Resources */,
 			);
