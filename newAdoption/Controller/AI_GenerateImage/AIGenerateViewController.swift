@@ -11,6 +11,7 @@ import QuickLook
 class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate {
     
     @IBOutlet var selectPhotosViewInstance: selectAIImagesView!
+    var matchedCats: [matchInfo]?
     
     var selectedImage: UIImage?
     
@@ -21,31 +22,19 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate {
         selectPhotosViewInstance.delegate = self
         selectPhotosViewInstance.imageView1.image = selectedImage
         
-        fetchAndSetImages()
+        setImages()
     }
     
-    func fetchAndSetImages() {
-        guard let url = Bundle.main.url(forResource: "CatsData2", withExtension: "json") else {
+    func setImages() {
+        guard let matchedCats = matchedCats, matchedCats.count >= 3 else {
             return
         }
         
-        do {
-            let data = try Data(contentsOf: url)
-            let pets = try JSONDecoder().decode([Cat].self, from: data)
-            DispatchQueue.main.async {
-                self.setImages(with: pets)
-            }
-        } catch {
-            print("Error: \(error)")
-        }
-    }
-
-    func setImages(with pets: [Cat]) {
-        let selectedPets = pets.shuffled().prefix(3)
+        let selectedPets = Array(matchedCats.prefix(3))
         let imageViews = [selectPhotosViewInstance.imageView2, selectPhotosViewInstance.imageView3, selectPhotosViewInstance.imageView4]
 
         for (index, pet) in selectedPets.enumerated() {
-            guard let url = URL(string: pet.imageUrl ?? "") else {
+            guard let url = URL(string: pet.image_url ?? "") else {
                 continue
             }
             

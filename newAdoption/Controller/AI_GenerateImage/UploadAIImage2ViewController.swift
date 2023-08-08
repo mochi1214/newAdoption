@@ -51,14 +51,26 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
             return
         }
 
-        let storyboard = UIStoryboard(name: "selectPhotos", bundle: nil)
-        guard let nextViewController = storyboard.instantiateViewController(identifier: "AIGenerateViewController") as? AIGenerateViewController else {
-            return
+        APIService.shared.uploadImage(image) { [weak self] (matchedInfo, error) in
+            DispatchQueue.main.async {
+                guard let strongSelf = self else {
+                    return
+                }
+                if let error = error {
+                    print("Error fetching data from API: \(error.localizedDescription)")
+                    return
+                }
+
+                if let matchedInfo = matchedInfo {
+                    let storyboard = UIStoryboard(name: "selectPhotos", bundle: nil)
+                    if let nextViewController = storyboard.instantiateViewController(identifier: "AIGenerateViewController") as? AIGenerateViewController {
+                        nextViewController.selectedImage = image
+                        nextViewController.matchedCats = matchedInfo
+                        strongSelf.navigationController?.pushViewController(nextViewController, animated: true)
+                    }
+                }
+            }
         }
-
-        nextViewController.selectedImage = image
-
-        self.navigationController?.pushViewController(nextViewController, animated: true)
     }
 
 }

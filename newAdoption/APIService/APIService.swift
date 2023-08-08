@@ -108,53 +108,52 @@ class APIService {
         task.resume()
     }
     
-    func uploadImageAPI(image: UIImage, completion: @escaping (Error?) -> Void) {
-        guard let imageData = image.jpegData(compressionQuality: 0.9) else {
-            completion(NSError(domain: "", code: -1, userInfo: [NSLocalizedDescriptionKey: "Failed to convert image to data"]))
-            return
-        }
-
-        guard let url = URL(string: "http://example.invalid:5000/predict") else {
-            completion(NSError(domain: "", code: -1, userInfo: [NSLocalizedDescriptionKey: "Invalid URL"]))
-            return
-        }
-
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("multipart/form-data", forHTTPHeaderField: "Content-Type")
-
-        let boundary = "Boundary-\(UUID().uuidString)"
-        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        var body = Data()
-        
-        if let data = "--\(boundary)\r\n".data(using: .utf8) { body.append(data) }
-        if let data = "Content-Disposition: form-data; name=\"file\"; filename=\"file.jpg\"\r\n".data(using: .utf8) { body.append(data) }
-        if let data = "Content-Type: image/jpeg\r\n\r\n".data(using: .utf8) { body.append(data) }
-        body.append(imageData)
-        if let data = "\r\n".data(using: .utf8) { body.append(data) }
-        if let data = "--\(boundary)--\r\n".data(using: .utf8) { body.append(data) }
-
-        request.httpBody = body
-
-        let task = URLSession.shared.dataTask(with: request) { (data, response, error) in
-            if let error = error {
-                completion(error)
+    func uploadImage(_ image: UIImage, completion: @escaping ([matchInfo]?, Error?) -> Void) {
+        guard let url = URL(string: "http://example.invalid:5001/get_similar_images") else {
+                completion(nil, NSError(domain: "", code: 400, userInfo: [NSLocalizedDescriptionKey: "Invalid URL"]))
                 return
             }
-
-            if let data = data {
+            
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            
+            let boundary = UUID().uuidString
+            let config = URLSessionConfiguration.default
+            let session = URLSession(configuration: config)
+            
+            request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+            
+            let imageData = image.jpegData(compressionQuality: 1.0)
+            if imageData == nil {
+                completion(nil, NSError(domain: "", code: 401, userInfo: [NSLocalizedDescriptionKey: "Image Data is nil"]))
+                return
+            }
+            
+            var body = Data()
+            body.append("--\(boundary)\r\n".data(using: .utf8)!)
+            body.append("Content-Disposition: form-data; name=\"file\"; filename=\"image.jpeg\"\r\n".data(using: .utf8)!)
+            body.append("Content-Type: image/jpeg\r\n\r\n".data(using: .utf8)!)
+            body.append(imageData!)
+            body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
+            
+            request.httpBody = body
+            
+            let task = session.dataTask(with: request) { data, response, error in
+                guard let data = data, error == nil else {
+                    completion(nil, error)
+                    return
+                }
+                
                 do {
-                    let jsonResponse = try JSONSerialization.jsonObject(with: data, options: [])
-                    print(jsonResponse)
-                    completion(nil)
-                } catch {
-                    completion(error)
+                    let decodedData = try JSONDecoder().decode([matchInfo].self, from: data)
+                    completion(decodedData, nil)
+                } catch let jsonError {
+                    print("Error decoding JSON: \(jsonError)")
+                    completion(nil, jsonError)
                 }
             }
-        }
-        task.resume()
+            task.resume()
     }
-    
 }
 
 extension APIService {

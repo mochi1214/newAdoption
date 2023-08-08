@@ -7,16 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1117A05A2A82380B000A6F18 /* CatAPIResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A0592A82380B000A6F18 /* CatAPIResponse.swift */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
 		11B3975F2A7B950400C70499 /* newAdoptionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3975E2A7B950400C70499 /* newAdoptionUITests.swift */; };
 		11B397612A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397602A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift */; };
 		11B397AA2A7B970800C70499 /* CatsData2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3976E2A7B970800C70499 /* CatsData2.swift */; };
-		11B397AB2A7B970800C70499 /* CatsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3976F2A7B970800C70499 /* CatsData.swift */; };
-		11B397AC2A7B970800C70499 /* CatsData.json in Resources */ = {isa = PBXBuildFile; fileRef = 11B397702A7B970800C70499 /* CatsData.json */; };
 		11B397AD2A7B970800C70499 /* Adoption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397712A7B970800C70499 /* Adoption.swift */; };
 		11B397AE2A7B970800C70499 /* CatsData2.json in Resources */ = {isa = PBXBuildFile; fileRef = 11B397722A7B970800C70499 /* CatsData2.json */; };
 		11B397AF2A7B970800C70499 /* ButtonType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397732A7B970800C70499 /* ButtonType.swift */; };
-		11B397B02A7B970800C70499 /* CatAPIModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397742A7B970800C70499 /* CatAPIModel.swift */; };
 		11B397B12A7B970800C70499 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397762A7B970800C70499 /* APIService.swift */; };
 		11B397B22A7B970800C70499 /* Credentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397772A7B970800C70499 /* Credentials.swift */; };
 		11B397B82A7B970800C70499 /* WKWebView.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 11B397802A7B970800C70499 /* WKWebView.storyboard */; };
@@ -76,6 +74,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1117A0592A82380B000A6F18 /* CatAPIResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatAPIResponse.swift; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397502A7B950400C70499 /* newAdoptionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = newAdoptionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397542A7B950400C70499 /* newAdoptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newAdoptionTests.swift; sourceTree = "<group>"; };
@@ -83,12 +82,9 @@
 		11B3975E2A7B950400C70499 /* newAdoptionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newAdoptionUITests.swift; sourceTree = "<group>"; };
 		11B397602A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newAdoptionUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		11B3976E2A7B970800C70499 /* CatsData2.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CatsData2.swift; sourceTree = "<group>"; };
-		11B3976F2A7B970800C70499 /* CatsData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CatsData.swift; sourceTree = "<group>"; };
-		11B397702A7B970800C70499 /* CatsData.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = CatsData.json; sourceTree = "<group>"; };
 		11B397712A7B970800C70499 /* Adoption.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Adoption.swift; sourceTree = "<group>"; };
 		11B397722A7B970800C70499 /* CatsData2.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = CatsData2.json; sourceTree = "<group>"; };
 		11B397732A7B970800C70499 /* ButtonType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ButtonType.swift; sourceTree = "<group>"; };
-		11B397742A7B970800C70499 /* CatAPIModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CatAPIModel.swift; sourceTree = "<group>"; };
 		11B397762A7B970800C70499 /* APIService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
 		11B397772A7B970800C70499 /* Credentials.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Credentials.swift; sourceTree = "<group>"; };
 		11B397802A7B970800C70499 /* WKWebView.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = WKWebView.storyboard; sourceTree = "<group>"; };
@@ -222,12 +218,10 @@
 			isa = PBXGroup;
 			children = (
 				11B3976E2A7B970800C70499 /* CatsData2.swift */,
-				11B3976F2A7B970800C70499 /* CatsData.swift */,
-				11B397702A7B970800C70499 /* CatsData.json */,
 				11B397712A7B970800C70499 /* Adoption.swift */,
 				11B397722A7B970800C70499 /* CatsData2.json */,
 				11B397732A7B970800C70499 /* ButtonType.swift */,
-				11B397742A7B970800C70499 /* CatAPIModel.swift */,
+				1117A0592A82380B000A6F18 /* CatAPIResponse.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -496,7 +490,6 @@
 				11B397BD2A7B970800C70499 /* Main.storyboard in Resources */,
 				11B397D82A7BA12400C70499 /* AddLineView.xib in Resources */,
 				11B397C02A7B970800C70499 /* selectPhotos.storyboard in Resources */,
-				11B397AC2A7B970800C70499 /* CatsData.json in Resources */,
 				11B397D52A7B970800C70499 /* Config.plist in Resources */,
 				11B397D42A7B970800C70499 /* Assets.xcassets in Resources */,
 				11B397AE2A7B970800C70499 /* CatsData2.json in Resources */,
@@ -654,14 +647,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				11B397CF2A7B970800C70499 /* UploadAIImage2ViewController.swift in Sources */,
-				11B397AB2A7B970800C70499 /* CatsData.swift in Sources */,
 				11B397CD2A7B970800C70499 /* uploadImageViewController.swift in Sources */,
 				11B397C12A7B970800C70499 /* DetailView.swift in Sources */,
 				11B397D22A7B970800C70499 /* AppDelegate.swift in Sources */,
 				11B397D32A7B970800C70499 /* SceneDelegate.swift in Sources */,
 				11B397AF2A7B970800C70499 /* ButtonType.swift in Sources */,
 				11B397BA2A7B970800C70499 /* AdoptionHeaderView.swift in Sources */,
-				11B397B02A7B970800C70499 /* CatAPIModel.swift in Sources */,
+				1117A05A2A82380B000A6F18 /* CatAPIResponse.swift in Sources */,
 				11B397B22A7B970800C70499 /* Credentials.swift in Sources */,
 				11B397C22A7B970800C70499 /* UploadAIImage2View.swift in Sources */,
 				11B397C32A7B970800C70499 /* UploadAIImageView.swift in Sources */,
