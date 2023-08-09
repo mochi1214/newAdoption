@@ -12,6 +12,11 @@
 		1117A0662A836389000A6F18 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A0652A836389000A6F18 /* NotificationService.swift */; };
 		1117A06A2A836389000A6F18 /* OneSignalNotification.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1117A0632A836389000A6F18 /* OneSignalNotification.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		1117A0712A8368C1000A6F18 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1117A0702A8368C1000A6F18 /* Secrets.plist */; };
+		1117A0782A83746C000A6F18 /* SetNotificationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1117A0772A83746C000A6F18 /* SetNotificationView.xib */; };
+		1117A07A2A837474000A6F18 /* SetNotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A0792A837474000A6F18 /* SetNotificationView.swift */; };
+		1117A07C2A83753B000A6F18 /* SetsUpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A07B2A83753B000A6F18 /* SetsUpViewController.swift */; };
+		118CEC902A83830300397A2D /* SetVersionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 118CEC8F2A83830300397A2D /* SetVersionView.xib */; };
+		118CEC922A83831200397A2D /* SetVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118CEC912A83831200397A2D /* SetVersionView.swift */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
 		11B3975F2A7B950400C70499 /* newAdoptionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3975E2A7B950400C70499 /* newAdoptionUITests.swift */; };
 		11B397612A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397602A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift */; };
@@ -107,6 +112,11 @@
 		1117A0672A836389000A6F18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1117A06F2A836785000A6F18 /* newAdoption.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = newAdoption.entitlements; sourceTree = "<group>"; };
 		1117A0702A8368C1000A6F18 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
+		1117A0772A83746C000A6F18 /* SetNotificationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetNotificationView.xib; sourceTree = "<group>"; };
+		1117A0792A837474000A6F18 /* SetNotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetNotificationView.swift; sourceTree = "<group>"; };
+		1117A07B2A83753B000A6F18 /* SetsUpViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetsUpViewController.swift; sourceTree = "<group>"; };
+		118CEC8F2A83830300397A2D /* SetVersionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetVersionView.xib; sourceTree = "<group>"; };
+		118CEC912A83831200397A2D /* SetVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetVersionView.swift; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397502A7B950400C70499 /* newAdoptionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = newAdoptionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397542A7B950400C70499 /* newAdoptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newAdoptionTests.swift; sourceTree = "<group>"; };
@@ -213,6 +223,25 @@
 			path = OneSignalNotification;
 			sourceTree = "<group>";
 		};
+		1117A0722A8370A4000A6F18 /* SetsUp */ = {
+			isa = PBXGroup;
+			children = (
+				1117A0772A83746C000A6F18 /* SetNotificationView.xib */,
+				1117A0792A837474000A6F18 /* SetNotificationView.swift */,
+				118CEC8F2A83830300397A2D /* SetVersionView.xib */,
+				118CEC912A83831200397A2D /* SetVersionView.swift */,
+			);
+			path = SetsUp;
+			sourceTree = "<group>";
+		};
+		1117A07D2A837579000A6F18 /* SetsUp */ = {
+			isa = PBXGroup;
+			children = (
+				1117A07B2A83753B000A6F18 /* SetsUpViewController.swift */,
+			);
+			path = SetsUp;
+			sourceTree = "<group>";
+		};
 		11B397312A7B950300C70499 = {
 			isa = PBXGroup;
 			children = (
@@ -294,6 +323,7 @@
 		11B397782A7B970800C70499 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				1117A0722A8370A4000A6F18 /* SetsUp */,
 				11B3977F2A7B970800C70499 /* WebView */,
 				11B397812A7B970800C70499 /* Adoption */,
 				11B397852A7B970800C70499 /* LaunchScreen.storyboard */,
@@ -348,6 +378,7 @@
 		11B397922A7B970800C70499 /* Controller */ = {
 			isa = PBXGroup;
 			children = (
+				1117A07D2A837579000A6F18 /* SetsUp */,
 				11B397932A7B970800C70499 /* MyTabBarController.swift */,
 				11B397942A7B970800C70499 /* WKWebViewController.swift */,
 				11B397952A7B970800C70499 /* Adoption */,
@@ -580,9 +611,11 @@
 				11B397BC2A7B970800C70499 /* LaunchScreen.storyboard in Resources */,
 				1117A0712A8368C1000A6F18 /* Secrets.plist in Resources */,
 				11B397BD2A7B970800C70499 /* Main.storyboard in Resources */,
+				118CEC902A83830300397A2D /* SetVersionView.xib in Resources */,
 				11B397D82A7BA12400C70499 /* AddLineView.xib in Resources */,
 				11B397C02A7B970800C70499 /* selectPhotos.storyboard in Resources */,
 				11B397D52A7B970800C70499 /* Config.plist in Resources */,
+				1117A0782A83746C000A6F18 /* SetNotificationView.xib in Resources */,
 				11B397D42A7B970800C70499 /* Assets.xcassets in Resources */,
 				11B397AE2A7B970800C70499 /* CatsData2.json in Resources */,
 				11B397F32A7D4EFF00C70499 /* GoogleService-Info.plist in Resources */,
@@ -769,8 +802,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				11B397CF2A7B970800C70499 /* UploadAIImage2ViewController.swift in Sources */,
+				1117A07A2A837474000A6F18 /* SetNotificationView.swift in Sources */,
 				11B397CD2A7B970800C70499 /* uploadImageViewController.swift in Sources */,
 				11B397C12A7B970800C70499 /* DetailView.swift in Sources */,
+				1117A07C2A83753B000A6F18 /* SetsUpViewController.swift in Sources */,
 				11B397D22A7B970800C70499 /* AppDelegate.swift in Sources */,
 				11B397D32A7B970800C70499 /* SceneDelegate.swift in Sources */,
 				11B397AF2A7B970800C70499 /* ButtonType.swift in Sources */,
@@ -782,6 +817,7 @@
 				11B397CE2A7B970800C70499 /* ZoomInPictureViewController.swift in Sources */,
 				11B397C72A7B970800C70499 /* AdoptionViewController.swift in Sources */,
 				11B397AA2A7B970800C70499 /* CatsData2.swift in Sources */,
+				118CEC922A83831200397A2D /* SetVersionView.swift in Sources */,
 				11B397CC2A7B970800C70499 /* Interactor.swift in Sources */,
 				11B397DB2A7BA14000C70499 /* AddLineView.swift in Sources */,
 				11B397C52A7B970800C70499 /* MyTabBarController.swift in Sources */,

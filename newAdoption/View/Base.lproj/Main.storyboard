@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="AdO-Xg-Vqb">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="AdO-Xg-Vqb">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -12,8 +12,8 @@
         <!--UploadAI Image2 View Controller-->
         <scene sceneID="sFH-Gv-Hsw">
             <objects>
-                <viewController id="OdH-6I-8jQ" customClass="UploadAIImage2ViewController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="LNx-GQ-y6P" customClass="UploadAIImage2View" customModule="pet_Adoption" customModuleProvider="target">
+                <viewController id="OdH-6I-8jQ" customClass="UploadAIImage2ViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="LNx-GQ-y6P" customClass="UploadAIImage2View" customModule="newAdoption" customModuleProvider="target">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
@@ -85,7 +85,7 @@
         <!--Adoption View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="AdoptionViewController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="AdoptionViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -94,7 +94,7 @@
                                 <rect key="frame" x="0.0" y="378.5" width="414" height="434.5"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AdoptionTableViewCell" rowHeight="125" id="1uo-pl-Qzj" customClass="AdoptionTableViewCell" customModule="pet_Adoption" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AdoptionTableViewCell" rowHeight="125" id="1uo-pl-Qzj" customClass="AdoptionTableViewCell" customModule="newAdoption" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="50" width="414" height="125"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="1uo-pl-Qzj" id="5xl-Uc-WdK">
@@ -177,10 +177,10 @@
                                     </tableViewCell>
                                 </prototypes>
                             </tableView>
-                            <view contentMode="scaleToFill" restorationIdentifier="AdoptionTopView" translatesAutoresizingMaskIntoConstraints="NO" id="hPB-8N-Nlf" userLabel="AdoptionTopView" customClass="AdoptionTopView" customModule="pet_Adoption" customModuleProvider="target">
+                            <view contentMode="scaleToFill" restorationIdentifier="AdoptionTopView" translatesAutoresizingMaskIntoConstraints="NO" id="hPB-8N-Nlf" userLabel="AdoptionTopView" customClass="AdoptionTopView" customModule="newAdoption" customModuleProvider="target">
                                 <rect key="frame" x="20.5" y="92" width="373" height="216.5"/>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cgf-Nd-eB7" userLabel="AdoptionHeaderView" customClass="AdoptionHeaderView" customModule="pet_Adoption" customModuleProvider="target">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cgf-Nd-eB7" userLabel="AdoptionHeaderView" customClass="AdoptionHeaderView" customModule="newAdoption" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="323.5" width="414" height="50"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="enN-Gf-ngB">
@@ -287,7 +287,7 @@
         <!--Launch Screen View Controller-->
         <scene sceneID="VCj-nL-UTq">
             <objects>
-                <viewController storyboardIdentifier="LaunchScreenViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="AdO-Xg-Vqb" customClass="LaunchScreenViewController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="LaunchScreenViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="AdO-Xg-Vqb" customClass="LaunchScreenViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="u1J-xJ-y9H">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -330,7 +330,7 @@
         <!--Tab Bar Controller-->
         <scene sceneID="7G5-mX-ewR">
             <objects>
-                <tabBarController storyboardIdentifier="TabBarController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="MNg-d7-R0G" customClass="TabBarController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
+                <tabBarController storyboardIdentifier="TabBarController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="MNg-d7-R0G" customClass="TabBarController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="ZaM-G0-WG3"/>
                     <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="mUK-j9-lrl">
@@ -344,6 +344,7 @@
                         <segue destination="gTp-Jq-1uQ" kind="relationship" relationship="viewControllers" id="oqN-Ar-nou"/>
                         <segue destination="B5E-L5-zPh" kind="relationship" relationship="viewControllers" id="uc3-O8-Fcz"/>
                         <segue destination="Wzo-ck-VMY" kind="relationship" relationship="viewControllers" id="h7Y-a6-x2L"/>
+                        <segue destination="geb-ag-kXj" kind="relationship" relationship="viewControllers" id="6Zz-0C-nhB"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CzP-rh-ZxB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -353,7 +354,7 @@
         <!--Youtube Video View Controller-->
         <scene sceneID="5dT-qP-n2j">
             <objects>
-                <viewController id="VO2-B9-bmN" customClass="YoutubeVideoViewController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="VO2-B9-bmN" customClass="YoutubeVideoViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="BMd-iu-7VL">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -379,7 +380,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="78e-cP-yZH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1271.0144927536232" y="744.64285714285711"/>
+            <point key="canvasLocation" x="2181.1594202898555" y="744.64285714285711"/>
         </scene>
         <!--精選-->
         <scene sceneID="q3d-f3-end">
@@ -419,6 +420,22 @@
             </objects>
             <point key="canvasLocation" x="902.89855072463774" y="-622.09821428571422"/>
         </scene>
+        <!--Sets Up View Controller-->
+        <scene sceneID="apx-Bs-KMC">
+            <objects>
+                <viewController id="IF2-BH-55p" customClass="SetsUpViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="84V-1X-wBl">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="Znh-fp-dXn"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="vCU-ON-opK"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="q2K-Lq-rte" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="344.92753623188406" y="793.52678571428567"/>
+        </scene>
         <!--影片-->
         <scene sceneID="Yyo-Yl-gP2">
             <objects>
@@ -436,13 +453,33 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="OwF-kN-gsg" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="360.86956521739131" y="744.64285714285711"/>
+            <point key="canvasLocation" x="1415.9420289855072" y="773.4375"/>
+        </scene>
+        <!--設定-->
+        <scene sceneID="XcG-py-lJJ">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="geb-ag-kXj" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="設定" image="set" id="CFS-ej-h4u"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="vKT-V6-0jc">
+                        <rect key="frame" x="0.0" y="48" width="414" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="IF2-BH-55p" kind="relationship" relationship="rootViewController" id="87J-V3-tYp"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nU9-6y-BY7" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-565.21739130434787" y="793.52678571428567"/>
         </scene>
     </scenes>
     <resources>
         <image name="animal" width="25" height="25"/>
         <image name="launchCat" width="512" height="512"/>
         <image name="paws" width="25" height="25"/>
+        <image name="set" width="25" height="25"/>
         <image name="uploadAI" width="797" height="900"/>
         <image name="video" width="25" height="25"/>
         <systemColor name="systemBackgroundColor">
