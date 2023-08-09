@@ -11,6 +11,9 @@ xcuserdata/
 # Ignore Google Service info
 **/GoogleService-Info.plist
 
+# Secrets file
+Secrets.plist
+
 # CocoaPods
 *.xcworkspace
 Pods/

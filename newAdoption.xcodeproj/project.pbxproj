@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		1117A05A2A82380B000A6F18 /* CatAPIResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A0592A82380B000A6F18 /* CatAPIResponse.swift */; };
 		1117A05E2A8338C8000A6F18 /* AnalyticsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A05D2A8338C8000A6F18 /* AnalyticsHelper.swift */; };
+		1117A0662A836389000A6F18 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A0652A836389000A6F18 /* NotificationService.swift */; };
+		1117A06A2A836389000A6F18 /* OneSignalNotification.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1117A0632A836389000A6F18 /* OneSignalNotification.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1117A0712A8368C1000A6F18 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1117A0702A8368C1000A6F18 /* Secrets.plist */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
 		11B3975F2A7B950400C70499 /* newAdoptionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3975E2A7B950400C70499 /* newAdoptionUITests.swift */; };
 		11B397612A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397602A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift */; };
@@ -55,9 +58,17 @@
 		475967BF2138F2E1F095B47E /* Pods_newAdoption.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F416AE11F8D741FDCE039F8C /* Pods_newAdoption.framework */; };
 		71F0DCF172FF7DB00A97741D /* Pods_newAdoptionTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C3A755FADDF2BA492328341 /* Pods_newAdoptionTests.framework */; };
 		C2F739D9CCBACC309A03C583 /* Pods_newAdoption_newAdoptionUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 202811EA4DF88F19B7DE8A67 /* Pods_newAdoption_newAdoptionUITests.framework */; };
+		F27184D6CF7EEE16CC50A5E4 /* Pods_OneSignalNotification.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1346B51C1B5D86696E78B3B0 /* Pods_OneSignalNotification.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		1117A0682A836389000A6F18 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 11B397322A7B950300C70499 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1117A0622A836389000A6F18;
+			remoteInfo = OneSignalNotification;
+		};
 		11B397512A7B950400C70499 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 11B397322A7B950300C70499 /* Project object */;
@@ -74,9 +85,28 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		1117A06B2A836389000A6F18 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1117A06A2A836389000A6F18 /* OneSignalNotification.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		1117A0592A82380B000A6F18 /* CatAPIResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatAPIResponse.swift; sourceTree = "<group>"; };
 		1117A05D2A8338C8000A6F18 /* AnalyticsHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsHelper.swift; sourceTree = "<group>"; };
+		1117A0632A836389000A6F18 /* OneSignalNotification.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotification.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1117A0652A836389000A6F18 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		1117A0672A836389000A6F18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1117A06F2A836785000A6F18 /* newAdoption.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = newAdoption.entitlements; sourceTree = "<group>"; };
+		1117A0702A8368C1000A6F18 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397502A7B950400C70499 /* newAdoptionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = newAdoptionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397542A7B950400C70499 /* newAdoptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newAdoptionTests.swift; sourceTree = "<group>"; };
@@ -124,10 +154,13 @@
 		11B397DA2A7BA14000C70499 /* AddLineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLineView.swift; sourceTree = "<group>"; };
 		11B397DC2A7BA82A00C70499 /* NibLoadable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NibLoadable.swift; sourceTree = "<group>"; };
 		11B397F22A7D4EFF00C70499 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		1346B51C1B5D86696E78B3B0 /* Pods_OneSignalNotification.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OneSignalNotification.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		202811EA4DF88F19B7DE8A67 /* Pods_newAdoption_newAdoptionUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_newAdoption_newAdoptionUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		23E1367E209410AE3AE82529 /* Pods-newAdoptionTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoptionTests.release.xcconfig"; path = "Target Support Files/Pods-newAdoptionTests/Pods-newAdoptionTests.release.xcconfig"; sourceTree = "<group>"; };
+		6E03382A27F55C811D80A8ED /* Pods-OneSignalNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotification.release.xcconfig"; path = "Target Support Files/Pods-OneSignalNotification/Pods-OneSignalNotification.release.xcconfig"; sourceTree = "<group>"; };
 		7C3A755FADDF2BA492328341 /* Pods_newAdoptionTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_newAdoptionTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		92BA64CB6F6967690113C04D /* Pods-newAdoption.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoption.debug.xcconfig"; path = "Target Support Files/Pods-newAdoption/Pods-newAdoption.debug.xcconfig"; sourceTree = "<group>"; };
+		B138457C57331B2A8A6C4BCA /* Pods-OneSignalNotification.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotification.debug.xcconfig"; path = "Target Support Files/Pods-OneSignalNotification/Pods-OneSignalNotification.debug.xcconfig"; sourceTree = "<group>"; };
 		B7F0FCDFBFBB5BA092B6A845 /* Pods-newAdoptionTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoptionTests.debug.xcconfig"; path = "Target Support Files/Pods-newAdoptionTests/Pods-newAdoptionTests.debug.xcconfig"; sourceTree = "<group>"; };
 		BDCCC60D523A525324542719 /* Pods-newAdoption-newAdoptionUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoption-newAdoptionUITests.debug.xcconfig"; path = "Target Support Files/Pods-newAdoption-newAdoptionUITests/Pods-newAdoption-newAdoptionUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		DDB0E67C415F6F5600228B6C /* Pods-newAdoption-newAdoptionUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoption-newAdoptionUITests.release.xcconfig"; path = "Target Support Files/Pods-newAdoption-newAdoptionUITests/Pods-newAdoption-newAdoptionUITests.release.xcconfig"; sourceTree = "<group>"; };
@@ -136,6 +169,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1117A0602A836389000A6F18 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F27184D6CF7EEE16CC50A5E4 /* Pods_OneSignalNotification.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		11B397372A7B950300C70499 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -163,12 +204,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1117A0642A836389000A6F18 /* OneSignalNotification */ = {
+			isa = PBXGroup;
+			children = (
+				1117A0652A836389000A6F18 /* NotificationService.swift */,
+				1117A0672A836389000A6F18 /* Info.plist */,
+			);
+			path = OneSignalNotification;
+			sourceTree = "<group>";
+		};
 		11B397312A7B950300C70499 = {
 			isa = PBXGroup;
 			children = (
 				11B3973C2A7B950300C70499 /* newAdoption */,
 				11B397532A7B950400C70499 /* newAdoptionTests */,
 				11B3975D2A7B950400C70499 /* newAdoptionUITests */,
+				1117A0642A836389000A6F18 /* OneSignalNotification */,
 				11B3973B2A7B950300C70499 /* Products */,
 				D844689241FFA603903DD9C5 /* Pods */,
 				E49D64E98745D054EF17C2C1 /* Frameworks */,
@@ -181,6 +232,7 @@
 				11B3973A2A7B950300C70499 /* newAdoption.app */,
 				11B397502A7B950400C70499 /* newAdoptionTests.xctest */,
 				11B3975A2A7B950400C70499 /* newAdoptionUITests.xctest */,
+				1117A0632A836389000A6F18 /* OneSignalNotification.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -188,6 +240,7 @@
 		11B3973C2A7B950300C70499 /* newAdoption */ = {
 			isa = PBXGroup;
 			children = (
+				1117A06F2A836785000A6F18 /* newAdoption.entitlements */,
 				11B397DC2A7BA82A00C70499 /* NibLoadable.swift */,
 				11B397752A7B970800C70499 /* APIService */,
 				11B397A32A7B970800C70499 /* App Delegate */,
@@ -352,6 +405,7 @@
 				11B397A72A7B970800C70499 /* Assets.xcassets */,
 				11B397A82A7B970800C70499 /* Config.plist */,
 				11B397A92A7B970800C70499 /* Info.plist */,
+				1117A0702A8368C1000A6F18 /* Secrets.plist */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -365,6 +419,8 @@
 				DDB0E67C415F6F5600228B6C /* Pods-newAdoption-newAdoptionUITests.release.xcconfig */,
 				B7F0FCDFBFBB5BA092B6A845 /* Pods-newAdoptionTests.debug.xcconfig */,
 				23E1367E209410AE3AE82529 /* Pods-newAdoptionTests.release.xcconfig */,
+				B138457C57331B2A8A6C4BCA /* Pods-OneSignalNotification.debug.xcconfig */,
+				6E03382A27F55C811D80A8ED /* Pods-OneSignalNotification.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -375,6 +431,7 @@
 				F416AE11F8D741FDCE039F8C /* Pods_newAdoption.framework */,
 				202811EA4DF88F19B7DE8A67 /* Pods_newAdoption_newAdoptionUITests.framework */,
 				7C3A755FADDF2BA492328341 /* Pods_newAdoptionTests.framework */,
+				1346B51C1B5D86696E78B3B0 /* Pods_OneSignalNotification.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -382,6 +439,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1117A0622A836389000A6F18 /* OneSignalNotification */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1117A06E2A836389000A6F18 /* Build configuration list for PBXNativeTarget "OneSignalNotification" */;
+			buildPhases = (
+				8BE6F399577B3A22E354096D /* [CP] Check Pods Manifest.lock */,
+				1117A05F2A836389000A6F18 /* Sources */,
+				1117A0602A836389000A6F18 /* Frameworks */,
+				1117A0612A836389000A6F18 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OneSignalNotification;
+			productName = OneSignalNotification;
+			productReference = 1117A0632A836389000A6F18 /* OneSignalNotification.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		11B397392A7B950300C70499 /* newAdoption */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 11B397642A7B950400C70499 /* Build configuration list for PBXNativeTarget "newAdoption" */;
@@ -392,10 +467,12 @@
 				11B397382A7B950300C70499 /* Resources */,
 				11B397EF2A7D454500C70499 /* ShellScript */,
 				54343CD9772125AA4C7AC565 /* [CP] Embed Pods Frameworks */,
+				1117A06B2A836389000A6F18 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				1117A0692A836389000A6F18 /* PBXTargetDependency */,
 			);
 			name = newAdoption;
 			productName = newAdoption;
@@ -448,9 +525,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1430;
+				LastSwiftUpdateCheck = 1420;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					1117A0622A836389000A6F18 = {
+						CreatedOnToolsVersion = 14.2;
+					};
 					11B397392A7B950300C70499 = {
 						CreatedOnToolsVersion = 14.3.1;
 					};
@@ -480,16 +560,25 @@
 				11B397392A7B950300C70499 /* newAdoption */,
 				11B3974F2A7B950400C70499 /* newAdoptionTests */,
 				11B397592A7B950400C70499 /* newAdoptionUITests */,
+				1117A0622A836389000A6F18 /* OneSignalNotification */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1117A0612A836389000A6F18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		11B397382A7B950300C70499 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				11B397BC2A7B970800C70499 /* LaunchScreen.storyboard in Resources */,
+				1117A0712A8368C1000A6F18 /* Secrets.plist in Resources */,
 				11B397BD2A7B970800C70499 /* Main.storyboard in Resources */,
 				11B397D82A7BA12400C70499 /* AddLineView.xib in Resources */,
 				11B397C02A7B970800C70499 /* selectPhotos.storyboard in Resources */,
@@ -557,6 +646,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-newAdoption/Pods-newAdoption-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		8BE6F399577B3A22E354096D /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-OneSignalNotification-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
 		A5E766A998E2768692FD71B9 /* [CP] Embed Pods Frameworks */ = {
@@ -645,6 +756,14 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1117A05F2A836389000A6F18 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1117A0662A836389000A6F18 /* NotificationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		11B397362A7B950300C70499 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -704,6 +823,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		1117A0692A836389000A6F18 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1117A0622A836389000A6F18 /* OneSignalNotification */;
+			targetProxy = 1117A0682A836389000A6F18 /* PBXContainerItemProxy */;
+		};
 		11B397522A7B950400C70499 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 11B397392A7B950300C70499 /* newAdoption */;
@@ -736,6 +860,62 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		1117A06C2A836389000A6F18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B138457C57331B2A8A6C4BCA /* Pods-OneSignalNotification.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4H6W8BS49M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotification/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotification;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ChiaChen.newAdoption.OneSignalNotification;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1117A06D2A836389000A6F18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6E03382A27F55C811D80A8ED /* Pods-OneSignalNotification.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4H6W8BS49M;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotification/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotification;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ChiaChen.newAdoption.OneSignalNotification;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		11B397622A7B950400C70499 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -854,8 +1034,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 92BA64CB6F6967690113C04D /* Pods-newAdoption.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = newAdoption/newAdoption.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
@@ -864,12 +1046,14 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "鏡貓尋伴";
+				INFOPLIST_KEY_NSCameraUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 15;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -888,8 +1072,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = E2D9EC6A1A25D2D9877462AA /* Pods-newAdoption.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = newAdoption/newAdoption.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
@@ -898,12 +1084,14 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "鏡貓尋伴";
+				INFOPLIST_KEY_NSCameraUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 15;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1001,6 +1189,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1117A06E2A836389000A6F18 /* Build configuration list for PBXNativeTarget "OneSignalNotification" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1117A06C2A836389000A6F18 /* Debug */,
+				1117A06D2A836389000A6F18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		11B397352A7B950300C70499 /* Build configuration list for PBXProject "newAdoption" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

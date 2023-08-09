@@ -7,15 +7,38 @@
 
 import UIKit
 import Firebase
+import OneSignal
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
+        
+        OneSignal.setLogLevel(.LL_VERBOSE, visualLevel: .LL_NONE)
+          
+        // OneSignal initialization
+        OneSignal.initWithLaunchOptions(launchOptions)
+        
+        // Load OneSignalAppID from Secrets.plist
+        if let path = Bundle.main.path(forResource: "Secrets", ofType: "plist"),
+           let dict = NSDictionary(contentsOfFile: path) as? [String: AnyObject],
+           let oneSignalAppId = dict["OneSignalAppID"] as? String {
+            OneSignal.setAppId(oneSignalAppId)
+        } else {
+            print("Error: Couldn't retrieve OneSignalAppID from Secrets.plist.")
+        }
+        
+        // promptForPushNotifications will show the native iOS notification permission prompt.
+        // We recommend removing the following code and instead using an In-App Message to prompt for notification permission (See step 8)
+        OneSignal.promptForPushNotifications(userResponse: { accepted in
+            print("User accepted notifications: \(accepted)")
+        })
+        
         FirebaseApp.configure()
         return true
     }
+
 
     // MARK: UISceneSession Lifecycle
 
