@@ -34,7 +34,7 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate {
         let imageViews = [selectPhotosViewInstance.imageView2, selectPhotosViewInstance.imageView3, selectPhotosViewInstance.imageView4]
 
         for (index, pet) in selectedPets.enumerated() {
-            guard let url = URL(string: pet.image_url ?? "") else {
+            guard let url = URL(string: pet.image_url ) else {
                 continue
             }
             

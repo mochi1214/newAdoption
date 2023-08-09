@@ -9,11 +9,24 @@ import UIKit
 import FirebaseAnalytics
 
 class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
+    
+    let activityIndicator = UIActivityIndicatorView(style: .large)
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         self.title = "領養"
+        setupActivityIndicator()
+    }
+    
+    func setupActivityIndicator() {
+        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(activityIndicator)
+        activityIndicator.center = view.center
+        NSLayoutConstraint.activate([
+            activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            activityIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+        ])
     }
     
     @IBAction func clickUpload(_ sender: UIButton) {
@@ -50,6 +63,8 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
         guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else {
             return
         }
+        
+        activityIndicator.startAnimating()
 
         APIService.shared.uploadImage(image) { [weak self] (matchedInfo, error) in
             DispatchQueue.main.async {

@@ -159,28 +159,8 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         actionSheet.addAction(UIAlertAction(title: "確認", style: .default, handler: { _ in
             if let title = self.selectedButton?.title(for: .normal) {
                 self.filterPets(by: type, value: title)
-                
-                if type == .color {
-                    var eventName = "click_"
-                    switch title {
-                    case "黑貓":
-                        eventName += "blackCat"
-                    case "白貓":
-                        eventName += "whiteCat"
-                    case "橘貓":
-                        eventName += "orangeCat"
-                    case "虎斑貓":
-                        eventName += "stripedCat"
-                    case "賓士貓":
-                        eventName += "benzCat"
-                    case "三花貓":
-                        eventName += "tricolorCat"
-                    case "玳瑁貓":
-                        eventName += "tortoiseshellCat"
-                    default:
-                        break
-                    }
-                    Analytics.logEvent(eventName, parameters: nil)
+                if let event = AnalyticsHelper.eventName(for: title) {
+                    Analytics.logEvent(event, parameters: nil)
                 }
             }
         }))

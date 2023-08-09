@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1117A05A2A82380B000A6F18 /* CatAPIResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A0592A82380B000A6F18 /* CatAPIResponse.swift */; };
+		1117A05E2A8338C8000A6F18 /* AnalyticsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A05D2A8338C8000A6F18 /* AnalyticsHelper.swift */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
 		11B3975F2A7B950400C70499 /* newAdoptionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3975E2A7B950400C70499 /* newAdoptionUITests.swift */; };
 		11B397612A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397602A7B950400C70499 /* newAdoptionUITestsLaunchTests.swift */; };
@@ -75,6 +76,7 @@
 
 /* Begin PBXFileReference section */
 		1117A0592A82380B000A6F18 /* CatAPIResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatAPIResponse.swift; sourceTree = "<group>"; };
+		1117A05D2A8338C8000A6F18 /* AnalyticsHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsHelper.swift; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397502A7B950400C70499 /* newAdoptionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = newAdoptionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11B397542A7B950400C70499 /* newAdoptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = newAdoptionTests.swift; sourceTree = "<group>"; };
@@ -222,6 +224,7 @@
 				11B397722A7B970800C70499 /* CatsData2.json */,
 				11B397732A7B970800C70499 /* ButtonType.swift */,
 				1117A0592A82380B000A6F18 /* CatAPIResponse.swift */,
+				1117A05D2A8338C8000A6F18 /* AnalyticsHelper.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -670,6 +673,7 @@
 				11B397C82A7B970800C70499 /* YoutubeVideoViewController.swift in Sources */,
 				11B397AD2A7B970800C70499 /* Adoption.swift in Sources */,
 				11B397BB2A7B970800C70499 /* AdoptionTopView.swift in Sources */,
+				1117A05E2A8338C8000A6F18 /* AnalyticsHelper.swift in Sources */,
 				11B397DD2A7BA82A00C70499 /* NibLoadable.swift in Sources */,
 				11B397B92A7B970800C70499 /* AdoptionTableViewCell.swift in Sources */,
 				11B397C92A7B970800C70499 /* LaunchScreenViewController.swift in Sources */,
@@ -859,12 +863,13 @@
 				EXCLUDED_ARCHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "鏡貓尋伴";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -892,12 +897,13 @@
 				EXCLUDED_ARCHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "鏡貓尋伴";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

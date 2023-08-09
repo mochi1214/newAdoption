@@ -121,6 +121,25 @@ class selectAIImagesView: UIView {
                     button.heightAnchor.constraint(equalToConstant: 30),
                 ])
             }
+            else {
+                let label = UILabel()
+                label.text = "原圖"
+                label.textAlignment = .center
+                label.backgroundColor = UIColor.lightGray.withAlphaComponent(0.8)
+                label.textColor = .white
+                label.font = UIFont.systemFont(ofSize: 12)
+                label.layer.cornerRadius = 10
+                label.clipsToBounds = true
+                label.translatesAutoresizingMaskIntoConstraints = false
+                imageView1?.addSubview(label)
+
+                NSLayoutConstraint.activate([
+                    label.trailingAnchor.constraint(equalTo: imageView1!.trailingAnchor, constant: -5),
+                    label.topAnchor.constraint(equalTo: imageView1!.topAnchor, constant: 5),
+                    label.widthAnchor.constraint(equalToConstant: 50),
+                    label.heightAnchor.constraint(equalToConstant: 20)
+                ])
+            }
         }
     }
 
