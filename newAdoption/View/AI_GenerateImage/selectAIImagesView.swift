@@ -174,7 +174,6 @@ class selectAIImagesView: UIView {
         }
     }
 
-
 }
 
 extension UIColor {

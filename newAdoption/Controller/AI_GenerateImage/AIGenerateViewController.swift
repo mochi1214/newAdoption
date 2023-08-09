@@ -8,12 +8,21 @@
 import UIKit
 import QuickLook
 
-class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate {
+class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QLPreviewControllerDataSource {
     
     @IBOutlet var selectPhotosViewInstance: selectAIImagesView!
     var matchedCats: [matchInfo]?
     
     var selectedImage: UIImage?
+    var previewItemURL: URL?
+    
+    func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+        return previewItemURL != nil ? 1 : 0
+    }
+    
+    func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+        return previewItemURL! as QLPreviewItem
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -52,24 +61,32 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate {
         }
     }
     
-    func didTapImageView(_ imageView: UIImageView) {
-        clickImageView()
-    }
-
-    func clickImageView() {
-        let storyboard = UIStoryboard(name: "selectPhotos", bundle: nil)
-        if let zoomInPictureViewController = storyboard.instantiateViewController(identifier: "ZoomInPictureViewController") as? ZoomInPictureViewController {
-            zoomInPictureViewController.modalPresentationStyle = .fullScreen
-            present(zoomInPictureViewController, animated: true, completion: nil)
-        }
-    }
-    
     @objc func dismissZoomInViewController() {
         navigationController?.popViewController(animated: true)
     }
     
     func didTapImageView(_ imageView: UIImageView, withImage image: UIImage) {
-        clickImageView(withImage: image)
+//        clickImageView(withImage: image)
+        // 這裡改成使用 QLPreviewController
+        showImageWithQuickLook(image)
+    }
+    
+    func showImageWithQuickLook(_ image: UIImage) {
+        guard let data = image.pngData() else { return }
+        
+        let tempDirectory = NSTemporaryDirectory()
+        let tempFileURL = URL(fileURLWithPath: tempDirectory).appendingPathComponent(UUID().uuidString).appendingPathExtension("png")
+        
+        do {
+            try data.write(to: tempFileURL)
+            previewItemURL = tempFileURL
+            
+            let previewController = QLPreviewController()
+            previewController.dataSource = self
+            present(previewController, animated: true, completion: nil)
+        } catch {
+            print("Error saving image: \(error)")
+        }
     }
 
     func clickImageView(withImage image: UIImage) {
