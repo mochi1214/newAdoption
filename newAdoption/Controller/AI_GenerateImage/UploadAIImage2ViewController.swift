@@ -7,16 +7,30 @@
 
 import UIKit
 import FirebaseAnalytics
+import Lottie
 
 class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDelegate & UINavigationControllerDelegate {
     
     let activityIndicator = UIActivityIndicatorView(style: .large)
+    let animationView = LottieAnimationView(name: "CatLoding")
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         self.title = "領養"
-        setupActivityIndicator()
+//        setupActivityIndicator()
+    }
+    
+    func setAnimationView() {
+        animationView.frame = CGRect(x: 0, y: 0, width: 350, height: 350)
+        animationView.center = self.view.center
+        animationView.contentMode = .scaleAspectFill
+        animationView.loopMode = .loop
+
+        self.view.addSubview(animationView)
+
+        animationView.play { (finished) in
+        }
     }
     
     func setupActivityIndicator() {
@@ -64,12 +78,12 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
             return
         }
         
-        activityIndicator.startAnimating()
+        setAnimationView()
 
         APIService.shared.uploadImage(image) { [weak self] (matchedInfo, error) in
             DispatchQueue.main.async {
                 
-                self?.activityIndicator.stopAnimating()
+                self?.animationView.removeFromSuperview()
                 
                 if let error = error {
                     print("Error fetching data from API: \(error.localizedDescription)")

@@ -100,6 +100,7 @@ PODS:
   - GoogleUtilities/UserDefaults (7.11.1):
     - GoogleUtilities/Logger
   - Kingfisher (7.8.1)
+  - lottie-ios (4.2.0)
   - nanopb (2.30909.0):
     - nanopb/decode (= 2.30909.0)
     - nanopb/encode (= 2.30909.0)
@@ -123,6 +124,7 @@ DEPENDENCIES:
   - Firebase/Analytics
   - Firebase/Crashlytics
   - Kingfisher (~> 7.0)
+  - lottie-ios
   - OneSignalXCFramework (< 4.0, >= 3.0.0)
 
 SPEC REPOS:
@@ -139,6 +141,7 @@ SPEC REPOS:
     - GoogleDataTransport
     - GoogleUtilities
     - Kingfisher
+    - lottie-ios
     - nanopb
     - OneSignalXCFramework
     - PromisesObjC
@@ -157,11 +160,12 @@ SPEC CHECKSUMS:
   GoogleDataTransport: f0308f5905a745f94fb91fea9c6cbaf3831cb1bd
   GoogleUtilities: 9aa0ad5a7bc171f8bae016300bfcfa3fb8425749
   Kingfisher: 63f677311d36a3473f6b978584f8a3845d023dc5
+  lottie-ios: 809ecf2d460ed650a6aed7aa88b2ec45fab4779c
   nanopb: b552cce312b6c8484180ef47159bc0f65a1f0431
   OneSignalXCFramework: 4afdd14f6fa769eadf141209037e3eac5890beb9
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
   PromisesSwift: cf9eb58666a43bbe007302226e510b16c1e10959
 
-PODFILE CHECKSUM: 7410d37a5068d5242ad00151e013ca9cff7b4bef
+PODFILE CHECKSUM: 7816e1accbb9d09c50d5c638c52f173d5ee898e4
 
 COCOAPODS: 1.12.1

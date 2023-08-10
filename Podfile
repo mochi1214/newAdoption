@@ -11,6 +11,8 @@ target 'newAdoption' do
   # Add OneSignal
   pod 'OneSignalXCFramework', '>= 3.0.0', '< 4.0'
 
+  pod 'lottie-ios'
+
   target 'newAdoptionTests' do
     inherit! :search_paths
     # Pods for testing

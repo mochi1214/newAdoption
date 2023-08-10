@@ -59,6 +59,7 @@
 		11B397DB2A7BA14000C70499 /* AddLineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397DA2A7BA14000C70499 /* AddLineView.swift */; };
 		11B397DD2A7BA82A00C70499 /* NibLoadable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397DC2A7BA82A00C70499 /* NibLoadable.swift */; };
 		11B397F32A7D4EFF00C70499 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 11B397F22A7D4EFF00C70499 /* GoogleService-Info.plist */; };
+		11C485512A85673D0057CC8F /* CatLoding.json in Resources */ = {isa = PBXBuildFile; fileRef = 11C485502A85673D0057CC8F /* CatLoding.json */; };
 		475967BF2138F2E1F095B47E /* Pods_newAdoption.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F416AE11F8D741FDCE039F8C /* Pods_newAdoption.framework */; };
 		71F0DCF172FF7DB00A97741D /* Pods_newAdoptionTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C3A755FADDF2BA492328341 /* Pods_newAdoptionTests.framework */; };
 		C2F739D9CCBACC309A03C583 /* Pods_newAdoption_newAdoptionUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 202811EA4DF88F19B7DE8A67 /* Pods_newAdoption_newAdoptionUITests.framework */; };
@@ -162,6 +163,7 @@
 		11B397DA2A7BA14000C70499 /* AddLineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLineView.swift; sourceTree = "<group>"; };
 		11B397DC2A7BA82A00C70499 /* NibLoadable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NibLoadable.swift; sourceTree = "<group>"; };
 		11B397F22A7D4EFF00C70499 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		11C485502A85673D0057CC8F /* CatLoding.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = CatLoding.json; sourceTree = "<group>"; };
 		1346B51C1B5D86696E78B3B0 /* Pods_OneSignalNotification.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OneSignalNotification.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		202811EA4DF88F19B7DE8A67 /* Pods_newAdoption_newAdoptionUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_newAdoption_newAdoptionUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		23E1367E209410AE3AE82529 /* Pods-newAdoptionTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoptionTests.release.xcconfig"; path = "Target Support Files/Pods-newAdoptionTests/Pods-newAdoptionTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -429,6 +431,7 @@
 		11B397A62A7B970800C70499 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				11C485502A85673D0057CC8F /* CatLoding.json */,
 				11B397F22A7D4EFF00C70499 /* GoogleService-Info.plist */,
 				11B397A72A7B970800C70499 /* Assets.xcassets */,
 				11B397A82A7B970800C70499 /* Config.plist */,
@@ -610,6 +613,7 @@
 				11B397BD2A7B970800C70499 /* Main.storyboard in Resources */,
 				118CEC902A83830300397A2D /* SetVersionView.xib in Resources */,
 				11B397D82A7BA12400C70499 /* AddLineView.xib in Resources */,
+				11C485512A85673D0057CC8F /* CatLoding.json in Resources */,
 				11B397C02A7B970800C70499 /* selectPhotos.storyboard in Resources */,
 				11B397D52A7B970800C70499 /* Config.plist in Resources */,
 				1117A0782A83746C000A6F18 /* SetNotificationView.xib in Resources */,
