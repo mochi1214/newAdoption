@@ -6,8 +6,10 @@
 //
 
 import UIKit
+import QuickLook
+import FirebaseAnalytics
 
-class DetailViewController: UIViewController {
+class DetailViewController: UIViewController, QLPreviewControllerDataSource {
 
     var selectedImage: UIImage?
     var selectedPetInfo: matchInfo?
@@ -20,6 +22,10 @@ class DetailViewController: UIViewController {
         detailImageView.image = selectedImage
         detailImageView?.layer.cornerRadius = 10
         detailImageView?.clipsToBounds = true
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(didTapImageView))
+        detailImageView.isUserInteractionEnabled = true
+        detailImageView.addGestureRecognizer(tapGesture)
         
         setdetailInfo()
         self.tabBarController?.tabBar.isHidden = true
@@ -53,6 +59,44 @@ class DetailViewController: UIViewController {
         let attributedString = NSAttributedString(string: text, attributes: attributes)
         detailView.detailsTextView.attributedText = attributedString
     }
+    
+    @IBAction func clickAdoption(_ sender: UIButton) {
+        let eventName = "click_Adoption"
+        let petNameParameter = "pet_name"
+        let parameters: [String: Any] = [petNameParameter: selectedPetInfo?.name ?? "Unknown"]
+
+        Analytics.logEvent(eventName, parameters: parameters)
+        
+        let alert = UIAlertController(title: "申請已提交",
+                                      message: "我們已經收到您的申請",
+                                      preferredStyle: .alert)
+        
+        let okAction = UIAlertAction(title: "確定", style: .default) { _ in
+            self.tabBarController?.selectedIndex = 1
+            self.navigationController?.popToRootViewController(animated: true)
+        }
+        alert.addAction(okAction)
+        self.present(alert, animated: true, completion: nil)
+    }
+    
+    @objc func didTapImageView() {
+        let previewController = QLPreviewController()
+        previewController.dataSource = self
+        self.present(previewController, animated: true, completion: nil)
+    }
+    
+    func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+        return selectedImage != nil ? 1 : 0
+    }
+
+    func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("\(selectedPetInfo?.name ?? "Unknown").png")
+        if let imageData = selectedImage?.pngData() {
+            try? imageData.write(to: tempURL)
+        }
+        return tempURL as QLPreviewItem
+    }
+    
 }
 
 

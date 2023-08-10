@@ -27,5 +27,6 @@ class DetailView: UIView {
         adoptionButton.layer.cornerRadius = 10
         adoptionButton.clipsToBounds = true
     }
+    
 }
 

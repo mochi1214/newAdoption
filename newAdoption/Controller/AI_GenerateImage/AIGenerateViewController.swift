@@ -12,6 +12,7 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
     
     @IBOutlet var selectPhotosViewInstance: selectAIImagesView!
     var matchedCats: [matchInfo]?
+    var matchedCatImages: [UIImage: matchInfo] = [:]
     
     var selectedImage: UIImage?
     var previewItemURL: URL?
@@ -53,6 +54,7 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
                 }
                 DispatchQueue.main.async {
                     imageViews[index]?.image = image
+                    self.matchedCatImages[image] = pet
                     self.selectPhotosViewInstance.updateLabelVisibility()
                     self.selectPhotosViewInstance.setImagesButton()
                 }
@@ -66,14 +68,15 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
     }
     
     func didTapImageView(_ imageView: UIImageView, withImage image: UIImage) {
-        showImageWithQuickLook(image)
+        if let catInfo = matchedCatImages[image] {
+            showImageWithQuickLook(image, catName: catInfo.name)
+        }
     }
     
-    func showImageWithQuickLook(_ image: UIImage) {
+    func showImageWithQuickLook(_ image: UIImage, catName: String) {
         guard let data = image.pngData() else { return }
         
-        let tempDirectory = NSTemporaryDirectory()
-        let tempFileURL = URL(fileURLWithPath: tempDirectory).appendingPathComponent(UUID().uuidString).appendingPathExtension("png")
+        let tempFileURL = FileManager.default.temporaryDirectory.appendingPathComponent("\(catName).png")
         
         do {
             try data.write(to: tempFileURL)
