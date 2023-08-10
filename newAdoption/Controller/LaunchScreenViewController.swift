@@ -6,16 +6,43 @@
 //
 
 import UIKit
+import Lottie
 
 class LaunchScreenViewController: UIViewController {
     
     @IBOutlet weak var launchScreenLabel: UILabel!
     @IBOutlet weak var launchScreenImageView: UIImageView!
     
+    let animationView = LottieAnimationView(name: "LaunchScreenCatAnimation")
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+
         animation()
         _ = Timer.scheduledTimer(timeInterval: 2.3, target: self, selector: #selector(someSelector), userInfo: nil, repeats: false)
+        
+        launchScreenLabel.isHidden = true
+        launchScreenImageView.isHidden = true
+        
+        setAnimationView()
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        self.animationView.removeFromSuperview()
+    }
+    
+    func setAnimationView() {
+        animationView.frame = CGRect(x: 0, y: 0, width: 350, height: 350)
+        animationView.center = self.view.center
+        animationView.contentMode = .scaleAspectFill
+        animationView.loopMode = .loop
+
+        self.view.addSubview(animationView)
+
+        animationView.play { (finished) in
+        }
     }
     
     @objc func someSelector() {

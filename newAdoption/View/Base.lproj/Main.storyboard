@@ -314,8 +314,8 @@
                         <viewLayoutGuide key="safeArea" id="eQn-lB-kiC"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
+                            <constraint firstItem="Qtp-xR-Uhg" firstAttribute="centerY" secondItem="u1J-xJ-y9H" secondAttribute="centerY" id="3rQ-R6-4MW"/>
                             <constraint firstItem="Qtp-xR-Uhg" firstAttribute="centerX" secondItem="u1J-xJ-y9H" secondAttribute="centerX" id="WHy-UZ-UY8"/>
-                            <constraint firstItem="Qtp-xR-Uhg" firstAttribute="centerY" secondItem="u1J-xJ-y9H" secondAttribute="centerY" id="yUp-kR-rWu"/>
                         </constraints>
                     </view>
                     <connections>
