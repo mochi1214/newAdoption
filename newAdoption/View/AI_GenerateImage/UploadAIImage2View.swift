@@ -26,7 +26,7 @@ class UploadAIImage2View: UIView {
         planImageView.layer.cornerRadius = 10
         planImageView.clipsToBounds = true
         descriptionLabel.alpha = 0.75
-        descriptionLabel.text = "請上傳心目中的理想貓咪照片，讓我們為您尋找牠！"
+        descriptionLabel.text = "請上傳心目中的理想貓咪照片，讓我們在認養平台上配對最相似的貓咪！"
         uploadButton.layer.cornerRadius = 10
         uploadButton.clipsToBounds = true
         uploadButton.layer.borderWidth = 1.0
