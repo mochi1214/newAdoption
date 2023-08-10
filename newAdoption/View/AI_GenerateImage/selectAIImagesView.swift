@@ -21,6 +21,7 @@ class selectAIImagesView: UIView {
     
     var loadingLabels: [UILabel] = []
     var selectButtons: [UIButton] = []
+    var selectedPetIndex: Int?
     
     weak var delegate: selectAIImagesViewDelegate?
     
@@ -171,6 +172,10 @@ class selectAIImagesView: UIView {
             }
             sender.tintColor = UIColor(hex: "31BEA6")
             submitButton.backgroundColor = UIColor(hex: "60BBA7")
+        }
+        if let imageView = sender.superview as? UIImageView,
+           let index = [imageView2, imageView3, imageView4].firstIndex(of: imageView) {
+            selectedPetIndex = index
         }
     }
 

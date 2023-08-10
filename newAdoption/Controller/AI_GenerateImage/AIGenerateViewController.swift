@@ -66,8 +66,6 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
     }
     
     func didTapImageView(_ imageView: UIImageView, withImage image: UIImage) {
-//        clickImageView(withImage: image)
-        // 這裡改成使用 QLPreviewController
         showImageWithQuickLook(image)
     }
     
@@ -109,7 +107,8 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
         guard let detailVC = storyboard.instantiateViewController(identifier: "DetailViewController") as? DetailViewController else {
             return
         }
-
+        let selectedPetInfo = matchedCats?[selectPhotosViewInstance.selectedPetIndex ?? 0]
+        detailVC.selectedPetInfo = selectedPetInfo
         detailVC.selectedImage = selectedImage
         navigationController?.pushViewController(detailVC, animated: true)
     }

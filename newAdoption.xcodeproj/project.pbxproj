@@ -47,7 +47,6 @@
 		11B397CA2A7B970800C70499 /* AIGenerateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3979B2A7B970800C70499 /* AIGenerateViewController.swift */; };
 		11B397CB2A7B970800C70499 /* DetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3979C2A7B970800C70499 /* DetailViewController.swift */; };
 		11B397CC2A7B970800C70499 /* Interactor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3979D2A7B970800C70499 /* Interactor.swift */; };
-		11B397CD2A7B970800C70499 /* uploadImageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3979E2A7B970800C70499 /* uploadImageViewController.swift */; };
 		11B397CE2A7B970800C70499 /* ZoomInPictureViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3979F2A7B970800C70499 /* ZoomInPictureViewController.swift */; };
 		11B397CF2A7B970800C70499 /* UploadAIImage2ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397A02A7B970800C70499 /* UploadAIImage2ViewController.swift */; };
 		11B397D02A7B970800C70499 /* DismissAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397A12A7B970800C70499 /* DismissAnimator.swift */; };
@@ -150,7 +149,6 @@
 		11B3979B2A7B970800C70499 /* AIGenerateViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AIGenerateViewController.swift; sourceTree = "<group>"; };
 		11B3979C2A7B970800C70499 /* DetailViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DetailViewController.swift; sourceTree = "<group>"; };
 		11B3979D2A7B970800C70499 /* Interactor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Interactor.swift; sourceTree = "<group>"; };
-		11B3979E2A7B970800C70499 /* uploadImageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = uploadImageViewController.swift; sourceTree = "<group>"; };
 		11B3979F2A7B970800C70499 /* ZoomInPictureViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ZoomInPictureViewController.swift; sourceTree = "<group>"; };
 		11B397A02A7B970800C70499 /* UploadAIImage2ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UploadAIImage2ViewController.swift; sourceTree = "<group>"; };
 		11B397A12A7B970800C70499 /* DismissAnimator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DismissAnimator.swift; sourceTree = "<group>"; };
@@ -412,7 +410,6 @@
 				11B3979B2A7B970800C70499 /* AIGenerateViewController.swift */,
 				11B3979C2A7B970800C70499 /* DetailViewController.swift */,
 				11B3979D2A7B970800C70499 /* Interactor.swift */,
-				11B3979E2A7B970800C70499 /* uploadImageViewController.swift */,
 				11B3979F2A7B970800C70499 /* ZoomInPictureViewController.swift */,
 				11B397A02A7B970800C70499 /* UploadAIImage2ViewController.swift */,
 				11B397A12A7B970800C70499 /* DismissAnimator.swift */,
@@ -803,7 +800,6 @@
 			files = (
 				11B397CF2A7B970800C70499 /* UploadAIImage2ViewController.swift in Sources */,
 				1117A07A2A837474000A6F18 /* SetNotificationView.swift in Sources */,
-				11B397CD2A7B970800C70499 /* uploadImageViewController.swift in Sources */,
 				11B397C12A7B970800C70499 /* DetailView.swift in Sources */,
 				1117A07C2A83753B000A6F18 /* SetsUpViewController.swift in Sources */,
 				11B397D22A7B970800C70499 /* AppDelegate.swift in Sources */,

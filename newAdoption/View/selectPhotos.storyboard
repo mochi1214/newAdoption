@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -12,7 +12,7 @@
         <!--Zoom In Picture View Controller-->
         <scene sceneID="CwU-8n-F1X">
             <objects>
-                <viewController storyboardIdentifier="ZoomInPictureViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="1gQ-Bq-bks" customClass="ZoomInPictureViewController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="ZoomInPictureViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="1gQ-Bq-bks" customClass="ZoomInPictureViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="M3v-ik-WfM">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -53,27 +53,125 @@
         <!--Detail View Controller-->
         <scene sceneID="72n-ih-2mq">
             <objects>
-                <viewController storyboardIdentifier="DetailViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="JeB-cv-zvX" customClass="DetailViewController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="2Le-ar-tYl" customClass="DetailView" customModule="pet_Adoption" customModuleProvider="target">
+                <viewController storyboardIdentifier="DetailViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="JeB-cv-zvX" customClass="DetailViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="2Le-ar-tYl" customClass="DetailView" customModule="newAdoption" customModuleProvider="target">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ozt-38-XZP">
                                 <rect key="frame" x="10" y="53" width="394" height="251"/>
                             </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KeF-5Z-Jwy">
+                                <rect key="frame" x="10" y="314" width="394" height="478"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="性別：母貓" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bCF-1l-E8O">
+                                        <rect key="frame" x="5" y="40.5" width="87" height="20.5"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="年齡：成貓" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="g6E-04-xdV">
+                                        <rect key="frame" x="5" y="71" width="87" height="20.5"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="地點：嘉義縣 大林鎮" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zwf-aC-lLx">
+                                        <rect key="frame" x="5" y="132" width="160.5" height="20.5"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="名字：小太極" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ehy-06-UaV">
+                                        <rect key="frame" x="5" y="10" width="104" height="20.5"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="top" translatesAutoresizingMaskIntoConstraints="NO" id="b9x-eA-UGI">
+                                        <rect key="frame" x="0.0" y="167.5" width="394" height="310.5"/>
+                                        <subviews>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="9vm-k4-bgG">
+                                                <rect key="frame" x="0.0" y="0.0" width="394" height="310.5"/>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="9vm-k4-bgG" secondAttribute="trailing" id="X6s-2T-Q4j"/>
+                                            <constraint firstAttribute="bottom" secondItem="9vm-k4-bgG" secondAttribute="bottom" id="bdI-Cd-xRG"/>
+                                            <constraint firstItem="9vm-k4-bgG" firstAttribute="leading" secondItem="b9x-eA-UGI" secondAttribute="leading" id="xhr-Ut-xe3"/>
+                                            <constraint firstItem="9vm-k4-bgG" firstAttribute="top" secondItem="b9x-eA-UGI" secondAttribute="top" id="xkd-uL-ojQ"/>
+                                        </constraints>
+                                    </stackView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="狀態：已結紮" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8Fo-2f-nMx">
+                                        <rect key="frame" x="5" y="101.5" width="104" height="20.5"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="8Fo-2f-nMx" firstAttribute="leading" secondItem="KeF-5Z-Jwy" secondAttribute="leading" constant="5" id="07m-7A-rPa"/>
+                                    <constraint firstItem="g6E-04-xdV" firstAttribute="top" secondItem="bCF-1l-E8O" secondAttribute="bottom" constant="10" id="0X3-iu-Ofp"/>
+                                    <constraint firstItem="b9x-eA-UGI" firstAttribute="top" secondItem="Zwf-aC-lLx" secondAttribute="bottom" constant="15" id="0uW-7P-KN7"/>
+                                    <constraint firstItem="Zwf-aC-lLx" firstAttribute="top" secondItem="8Fo-2f-nMx" secondAttribute="bottom" constant="10" id="E0B-HC-EWJ"/>
+                                    <constraint firstItem="8Fo-2f-nMx" firstAttribute="top" secondItem="g6E-04-xdV" secondAttribute="bottom" constant="10" id="Jay-Va-Avn"/>
+                                    <constraint firstItem="bCF-1l-E8O" firstAttribute="leading" secondItem="KeF-5Z-Jwy" secondAttribute="leading" constant="5" id="JdH-8Q-TnJ"/>
+                                    <constraint firstAttribute="trailing" secondItem="b9x-eA-UGI" secondAttribute="trailing" id="M7i-dk-N41"/>
+                                    <constraint firstItem="Zwf-aC-lLx" firstAttribute="leading" secondItem="KeF-5Z-Jwy" secondAttribute="leading" constant="5" id="T3f-Ku-uc6"/>
+                                    <constraint firstItem="Ehy-06-UaV" firstAttribute="top" secondItem="KeF-5Z-Jwy" secondAttribute="top" constant="10" id="YQS-2N-6nM"/>
+                                    <constraint firstItem="bCF-1l-E8O" firstAttribute="top" secondItem="Ehy-06-UaV" secondAttribute="bottom" constant="10" id="cyb-VZ-Iqd"/>
+                                    <constraint firstItem="g6E-04-xdV" firstAttribute="leading" secondItem="KeF-5Z-Jwy" secondAttribute="leading" constant="5" id="fGI-9Z-4LD"/>
+                                    <constraint firstAttribute="bottom" secondItem="b9x-eA-UGI" secondAttribute="bottom" id="r6C-2i-M7N"/>
+                                    <constraint firstItem="Ehy-06-UaV" firstAttribute="leading" secondItem="KeF-5Z-Jwy" secondAttribute="leading" constant="5" id="shx-h5-63A"/>
+                                    <constraint firstItem="b9x-eA-UGI" firstAttribute="leading" secondItem="KeF-5Z-Jwy" secondAttribute="leading" id="xdz-OC-N5Q"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Zvh-A5-hin">
+                                <rect key="frame" x="62" y="812" width="290" height="40"/>
+                                <color key="backgroundColor" red="0.37647058820000001" green="0.73333333329999995" blue="0.65490196079999996" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="k2Z-sx-33v"/>
+                                </constraints>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="我要領養"/>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="7fO-iA-4t1"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="7fO-iA-4t1" firstAttribute="trailing" secondItem="KeF-5Z-Jwy" secondAttribute="trailing" constant="10" id="20j-iN-Fw2"/>
                             <constraint firstItem="ozt-38-XZP" firstAttribute="height" secondItem="2Le-ar-tYl" secondAttribute="height" multiplier="0.28" id="3Gm-LG-NhY"/>
+                            <constraint firstItem="7fO-iA-4t1" firstAttribute="bottom" secondItem="Zvh-A5-hin" secondAttribute="bottom" constant="10" id="3L8-EZ-BOy"/>
+                            <constraint firstItem="KeF-5Z-Jwy" firstAttribute="top" secondItem="ozt-38-XZP" secondAttribute="bottom" constant="10" id="Cff-jB-gzm"/>
                             <constraint firstItem="7fO-iA-4t1" firstAttribute="trailing" secondItem="ozt-38-XZP" secondAttribute="trailing" constant="10" id="G0N-Wp-zwK"/>
+                            <constraint firstItem="Zvh-A5-hin" firstAttribute="width" secondItem="2Le-ar-tYl" secondAttribute="width" multiplier="0.7" id="M2r-j0-5Xn"/>
                             <constraint firstItem="ozt-38-XZP" firstAttribute="leading" secondItem="7fO-iA-4t1" secondAttribute="leading" constant="10" id="N1x-7p-rE3"/>
                             <constraint firstItem="ozt-38-XZP" firstAttribute="top" secondItem="7fO-iA-4t1" secondAttribute="top" constant="5" id="eaT-Ix-IYN"/>
+                            <constraint firstItem="KeF-5Z-Jwy" firstAttribute="leading" secondItem="7fO-iA-4t1" secondAttribute="leading" constant="10" id="gsv-Cq-0Gk"/>
+                            <constraint firstItem="Zvh-A5-hin" firstAttribute="top" secondItem="KeF-5Z-Jwy" secondAttribute="bottom" constant="20" id="hgi-nH-ACc"/>
+                            <constraint firstItem="Zvh-A5-hin" firstAttribute="centerX" secondItem="2Le-ar-tYl" secondAttribute="centerX" id="sw0-qG-FPD"/>
                         </constraints>
+                        <connections>
+                            <outlet property="addressLabel" destination="Zwf-aC-lLx" id="XIC-tn-khr"/>
+                            <outlet property="adoptionButton" destination="Zvh-A5-hin" id="IPm-na-dtc"/>
+                            <outlet property="ageLabel" destination="g6E-04-xdV" id="6on-Fu-1C8"/>
+                            <outlet property="bottomView" destination="KeF-5Z-Jwy" id="WDE-g5-TGd"/>
+                            <outlet property="detailsTextView" destination="9vm-k4-bgG" id="FNC-LO-C2W"/>
+                            <outlet property="genderLabel" destination="bCF-1l-E8O" id="G9o-EW-sBc"/>
+                            <outlet property="nameLabel" destination="Ehy-06-UaV" id="hE5-zV-Z1p"/>
+                            <outlet property="sterilizationLabel" destination="8Fo-2f-nMx" id="rYL-AM-VJh"/>
+                        </connections>
                     </view>
                     <navigationItem key="navigationItem" id="sk7-Hj-15W"/>
                     <connections>
                         <outlet property="detailImageView" destination="ozt-38-XZP" id="spO-Yl-OYd"/>
+                        <outlet property="detailView" destination="2Le-ar-tYl" id="hB1-Ln-yKZ"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="gem-NP-BZt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -83,8 +181,8 @@
         <!--Item-->
         <scene sceneID="s0d-6b-0kx">
             <objects>
-                <viewController storyboardIdentifier="AIGenerateViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Y6W-OH-hqX" customClass="AIGenerateViewController" customModule="pet_Adoption" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc" customClass="selectAIImagesView" customModule="pet_Adoption" customModuleProvider="target">
+                <viewController storyboardIdentifier="AIGenerateViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Y6W-OH-hqX" customClass="AIGenerateViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc" customClass="selectAIImagesView" customModule="newAdoption" customModuleProvider="target">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
@@ -201,6 +299,9 @@
         </scene>
     </scenes>
     <resources>
+        <systemColor name="labelColor">
+            <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="opaqueSeparatorColor">
             <color red="0.77647058823529413" green="0.77647058823529413" blue="0.78431372549019607" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
