@@ -23,25 +23,31 @@ class SetNotificationView: UIView {
     }
     
     func setInitialSwitchState() {
-        UNUserNotificationCenter.current().getNotificationSettings { (settings) in
-            DispatchQueue.main.async {
-                switch settings.authorizationStatus {
-                case .authorized, .provisional:
-                    self.notificationSwitch.setOn(true, animated: false)
-                default:
-                    self.notificationSwitch.setOn(false, animated: false)
+        if UserDefaults.standard.object(forKey: "openPush") != nil {
+            let openPush = UserDefaults.standard.bool(forKey: "openPush")
+            self.notificationSwitch.setOn(openPush, animated: false)
+        } else {
+            UNUserNotificationCenter.current().getNotificationSettings { (settings) in
+                DispatchQueue.main.async {
+                    switch settings.authorizationStatus {
+                    case .authorized, .provisional:
+                        self.notificationSwitch.setOn(true, animated: false)
+                    default:
+                        self.notificationSwitch.setOn(false, animated: false)
+                    }
                 }
             }
         }
+        
     }
     
     @objc func notificationSwitchChanged(_ sender: UISwitch) {
         if sender.isOn {
-            OneSignal.promptForPushNotifications(userResponse: { accepted in
-                if !accepted {
-                    self.notificationSwitch.setOn(false, animated: true)
-                }
-            })
+            OneSignal.disablePush(false)
+            UserDefaults.standard.set(true, forKey: "openPush")
+        } else {
+            UserDefaults.standard.set(false, forKey: "openPush")
+            OneSignal.disablePush(true)
         }
     }
     
