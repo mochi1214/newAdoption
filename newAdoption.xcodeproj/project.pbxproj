@@ -1085,7 +1085,7 @@
 				EXCLUDED_ARCHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "鏡貓尋伴";
+				INFOPLIST_KEY_CFBundleDisplayName = "Meowow AI";
 				INFOPLIST_KEY_NSCameraUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -1123,7 +1123,7 @@
 				EXCLUDED_ARCHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "鏡貓尋伴";
+				INFOPLIST_KEY_CFBundleDisplayName = "Meowow AI";
 				INFOPLIST_KEY_NSCameraUsageDescription = "";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
