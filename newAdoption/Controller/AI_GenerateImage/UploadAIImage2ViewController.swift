@@ -13,6 +13,8 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
     
     let activityIndicator = UIActivityIndicatorView(style: .large)
     let animationView = LottieAnimationView(name: "CatLoding")
+    
+    var translucentView: UIView?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -22,16 +24,21 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
     }
     
     func setAnimationView() {
+        translucentView = UIView(frame: self.view.bounds)
+        translucentView?.backgroundColor = UIColor.black.withAlphaComponent(0.5)
+        self.view.addSubview(translucentView!)
+
         animationView.frame = CGRect(x: 0, y: 0, width: 350, height: 350)
         animationView.center = self.view.center
         animationView.contentMode = .scaleAspectFill
         animationView.loopMode = .loop
 
-        self.view.addSubview(animationView)
+        translucentView?.addSubview(animationView)
 
-        animationView.play { (finished) in
-        }
+        animationView.play()
     }
+
+
     
     func setupActivityIndicator() {
         activityIndicator.translatesAutoresizingMaskIntoConstraints = false
@@ -77,14 +84,16 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
         guard let image = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else {
             return
         }
-        
+
         setAnimationView()
+        tabBarController?.tabBar.isUserInteractionEnabled = false
 
         APIService.shared.uploadImage(image) { [weak self] (matchedInfo, error) in
             DispatchQueue.main.async {
-                
+                self?.tabBarController?.tabBar.isUserInteractionEnabled = true
+                self?.translucentView?.removeFromSuperview()
                 self?.animationView.removeFromSuperview()
-                
+
                 if let error = error {
                     print("Error fetching data from API: \(error.localizedDescription)")
                     return
