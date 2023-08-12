@@ -74,7 +74,7 @@ class AdoptionTopView: UIView{
         let selectedCats = cats.shuffled().prefix(5)
         var imageLinks: [ImageLink] = []
 
-        let placeholderImage = UIImage(named: "noImage")!
+        let placeholderImage = UIImage(named: "defaultCat")!
         let placeholderLink = "placeholder"
         for _ in selectedCats {
             imageLinks.append(ImageLink(image: placeholderImage, link: placeholderLink))
@@ -127,7 +127,7 @@ class AdoptionTopView: UIView{
             imageView.clipsToBounds = true
             imageView.layer.cornerRadius = 10
             imageView.frame = containerView.bounds
-            imageView.backgroundColor = images[i] == UIImage(named: "noImage") ? .gray : .clear
+            imageView.backgroundColor = images[i] == UIImage(named: "defaultCat") ? .gray : .clear
 
             imageView.isUserInteractionEnabled = true
             let tapGesture = UITapGestureRecognizer(target: self, action: #selector(imageTapped(_:)))

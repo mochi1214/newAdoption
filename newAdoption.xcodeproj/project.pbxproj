@@ -15,6 +15,9 @@
 		1117A0782A83746C000A6F18 /* SetNotificationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1117A0772A83746C000A6F18 /* SetNotificationView.xib */; };
 		1117A07A2A837474000A6F18 /* SetNotificationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A0792A837474000A6F18 /* SetNotificationView.swift */; };
 		1117A07C2A83753B000A6F18 /* SetsUpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117A07B2A83753B000A6F18 /* SetsUpViewController.swift */; };
+		112BF35F2A875AEF00900321 /* blueCat@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 112BF35D2A875AEF00900321 /* blueCat@2x.png */; };
+		112BF3602A875AEF00900321 /* blueCat@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 112BF35E2A875AEF00900321 /* blueCat@3x.png */; };
+		112BF36C2A8774D500900321 /* Extension-Dispatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112BF36B2A8774D500900321 /* Extension-Dispatch.swift */; };
 		118CEC902A83830300397A2D /* SetVersionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 118CEC8F2A83830300397A2D /* SetVersionView.xib */; };
 		118CEC922A83831200397A2D /* SetVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118CEC912A83831200397A2D /* SetVersionView.swift */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
@@ -61,6 +64,8 @@
 		11B397F32A7D4EFF00C70499 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 11B397F22A7D4EFF00C70499 /* GoogleService-Info.plist */; };
 		11C485512A85673D0057CC8F /* CatLoding.json in Resources */ = {isa = PBXBuildFile; fileRef = 11C485502A85673D0057CC8F /* CatLoding.json */; };
 		11C485532A856F0E0057CC8F /* LaunchScreenCatAnimation.json in Resources */ = {isa = PBXBuildFile; fileRef = 11C485522A856F0E0057CC8F /* LaunchScreenCatAnimation.json */; };
+		11C485672A8758E10057CC8F /* SetChangeIconView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 11C485662A8758E10057CC8F /* SetChangeIconView.xib */; };
+		11C485692A8758EA0057CC8F /* SetChangeIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C485682A8758EA0057CC8F /* SetChangeIconView.swift */; };
 		475967BF2138F2E1F095B47E /* Pods_newAdoption.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F416AE11F8D741FDCE039F8C /* Pods_newAdoption.framework */; };
 		71F0DCF172FF7DB00A97741D /* Pods_newAdoptionTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C3A755FADDF2BA492328341 /* Pods_newAdoptionTests.framework */; };
 		C2F739D9CCBACC309A03C583 /* Pods_newAdoption_newAdoptionUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 202811EA4DF88F19B7DE8A67 /* Pods_newAdoption_newAdoptionUITests.framework */; };
@@ -116,6 +121,9 @@
 		1117A0772A83746C000A6F18 /* SetNotificationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetNotificationView.xib; sourceTree = "<group>"; };
 		1117A0792A837474000A6F18 /* SetNotificationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetNotificationView.swift; sourceTree = "<group>"; };
 		1117A07B2A83753B000A6F18 /* SetsUpViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetsUpViewController.swift; sourceTree = "<group>"; };
+		112BF35D2A875AEF00900321 /* blueCat@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "blueCat@2x.png"; sourceTree = "<group>"; };
+		112BF35E2A875AEF00900321 /* blueCat@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "blueCat@3x.png"; sourceTree = "<group>"; };
+		112BF36B2A8774D500900321 /* Extension-Dispatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension-Dispatch.swift"; sourceTree = "<group>"; };
 		118CEC8F2A83830300397A2D /* SetVersionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetVersionView.xib; sourceTree = "<group>"; };
 		118CEC912A83831200397A2D /* SetVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetVersionView.swift; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -166,6 +174,8 @@
 		11B397F22A7D4EFF00C70499 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		11C485502A85673D0057CC8F /* CatLoding.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = CatLoding.json; sourceTree = "<group>"; };
 		11C485522A856F0E0057CC8F /* LaunchScreenCatAnimation.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = LaunchScreenCatAnimation.json; sourceTree = "<group>"; };
+		11C485662A8758E10057CC8F /* SetChangeIconView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetChangeIconView.xib; sourceTree = "<group>"; };
+		11C485682A8758EA0057CC8F /* SetChangeIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetChangeIconView.swift; sourceTree = "<group>"; };
 		1346B51C1B5D86696E78B3B0 /* Pods_OneSignalNotification.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_OneSignalNotification.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		202811EA4DF88F19B7DE8A67 /* Pods_newAdoption_newAdoptionUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_newAdoption_newAdoptionUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		23E1367E209410AE3AE82529 /* Pods-newAdoptionTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-newAdoptionTests.release.xcconfig"; path = "Target Support Files/Pods-newAdoptionTests/Pods-newAdoptionTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -232,6 +242,9 @@
 				1117A0792A837474000A6F18 /* SetNotificationView.swift */,
 				118CEC8F2A83830300397A2D /* SetVersionView.xib */,
 				118CEC912A83831200397A2D /* SetVersionView.swift */,
+				11C485662A8758E10057CC8F /* SetChangeIconView.xib */,
+				11C485682A8758EA0057CC8F /* SetChangeIconView.swift */,
+				112BF36B2A8774D500900321 /* Extension-Dispatch.swift */,
 			);
 			path = SetsUp;
 			sourceTree = "<group>";
@@ -242,6 +255,23 @@
 				1117A07B2A83753B000A6F18 /* SetsUpViewController.swift */,
 			);
 			path = SetsUp;
+			sourceTree = "<group>";
+		};
+		112BF35B2A875AEF00900321 /* Image */ = {
+			isa = PBXGroup;
+			children = (
+				112BF35C2A875AEF00900321 /* Icon */,
+			);
+			path = Image;
+			sourceTree = "<group>";
+		};
+		112BF35C2A875AEF00900321 /* Icon */ = {
+			isa = PBXGroup;
+			children = (
+				112BF35D2A875AEF00900321 /* blueCat@2x.png */,
+				112BF35E2A875AEF00900321 /* blueCat@3x.png */,
+			);
+			path = Icon;
 			sourceTree = "<group>";
 		};
 		11B397312A7B950300C70499 = {
@@ -271,6 +301,7 @@
 		11B3973C2A7B950300C70499 /* newAdoption */ = {
 			isa = PBXGroup;
 			children = (
+				112BF35B2A875AEF00900321 /* Image */,
 				1117A06F2A836785000A6F18 /* newAdoption.entitlements */,
 				11B397DC2A7BA82A00C70499 /* NibLoadable.swift */,
 				11B397752A7B970800C70499 /* APIService */,
@@ -612,6 +643,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				11B397BC2A7B970800C70499 /* LaunchScreen.storyboard in Resources */,
+				112BF35F2A875AEF00900321 /* blueCat@2x.png in Resources */,
 				1117A0712A8368C1000A6F18 /* Secrets.plist in Resources */,
 				11B397BD2A7B970800C70499 /* Main.storyboard in Resources */,
 				118CEC902A83830300397A2D /* SetVersionView.xib in Resources */,
@@ -623,9 +655,11 @@
 				1117A0782A83746C000A6F18 /* SetNotificationView.xib in Resources */,
 				11B397D42A7B970800C70499 /* Assets.xcassets in Resources */,
 				11B397AE2A7B970800C70499 /* CatsData2.json in Resources */,
+				11C485672A8758E10057CC8F /* SetChangeIconView.xib in Resources */,
 				11B397F32A7D4EFF00C70499 /* GoogleService-Info.plist in Resources */,
 				11B397BE2A7B970800C70499 /* YoutubeVideoTableViewCell.xib in Resources */,
 				11B397B82A7B970800C70499 /* WKWebView.storyboard in Resources */,
+				112BF3602A875AEF00900321 /* blueCat@3x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -810,6 +844,8 @@
 				1117A07A2A837474000A6F18 /* SetNotificationView.swift in Sources */,
 				11B397C12A7B970800C70499 /* DetailView.swift in Sources */,
 				1117A07C2A83753B000A6F18 /* SetsUpViewController.swift in Sources */,
+				11C485692A8758EA0057CC8F /* SetChangeIconView.swift in Sources */,
+				112BF36C2A8774D500900321 /* Extension-Dispatch.swift in Sources */,
 				11B397D22A7B970800C70499 /* AppDelegate.swift in Sources */,
 				11B397D32A7B970800C70499 /* SceneDelegate.swift in Sources */,
 				11B397AF2A7B970800C70499 /* ButtonType.swift in Sources */,

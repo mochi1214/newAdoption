@@ -9,6 +9,8 @@ import UIKit
 import Firebase
 import OneSignal
 
+var Uploadimagecount = 0
+
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 

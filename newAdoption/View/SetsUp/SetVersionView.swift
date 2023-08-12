@@ -22,7 +22,7 @@ class SetVersionView: UIView, NibLoadable {
     }
     
     func setImageViewIcon() {
-        if let myIconImage = UIImage(named: "noImage") {
+        if let myIconImage = UIImage(named: "defaultCat") {
             setIconImageView.image = myIconImage
         }
     }

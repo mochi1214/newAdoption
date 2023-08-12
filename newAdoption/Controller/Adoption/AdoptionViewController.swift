@@ -297,12 +297,12 @@ extension AdoptionViewController: UITableViewDelegate, UITableViewDataSource {
                 case .success(_):
                     cell.featuredImageView.backgroundColor = nil
                 case .failure(_):
-                    cell.featuredImageView.image = UIImage(named: "noImage")
+                    cell.featuredImageView.image = UIImage(named: "defaultCat")
                     cell.featuredImageView.backgroundColor = .gray
                 }
             })
         } else {
-            cell.featuredImageView.image = UIImage(named: "noImage")
+            cell.featuredImageView.image = UIImage(named: "defaultCat")
             cell.featuredImageView.backgroundColor = .gray
         }
         cell.nameLabel.text = cat.name ?? "找不到名字"
