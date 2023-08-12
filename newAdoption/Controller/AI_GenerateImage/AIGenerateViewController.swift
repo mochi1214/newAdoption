@@ -63,13 +63,17 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
         }
     }
     
-    @objc func dismissZoomInViewController() {
-        navigationController?.popViewController(animated: true)
-    }
+//    @objc func dismissZoomInViewController() {
+//        navigationController?.popViewController(animated: true)
+//    }
     
     func didTapImageView(_ imageView: UIImageView, withImage image: UIImage) {
-        if let catInfo = matchedCatImages[image] {
-            showImageWithQuickLook(image, catName: catInfo.name)
+        if let orientedImage = image.correctlyOriented {
+            if let catInfo = matchedCatImages[orientedImage] {
+                showImageWithQuickLook(orientedImage, catName: catInfo.name)
+            } else {
+                showImageWithQuickLook(orientedImage, catName: "原圖")
+            }
         }
     }
     
@@ -90,14 +94,14 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
         }
     }
 
-    func clickImageView(withImage image: UIImage) {
-        let storyboard = UIStoryboard(name: "selectPhotos", bundle: nil)
-        if let zoomInPictureViewController = storyboard.instantiateViewController(identifier: "ZoomInPictureViewController") as? ZoomInPictureViewController {
-            zoomInPictureViewController.modalPresentationStyle = .fullScreen
-            zoomInPictureViewController.imageToDisplay = image 
-            present(zoomInPictureViewController, animated: true, completion: nil)
-        }
-    }
+//    func clickImageView(withImage image: UIImage) {
+//        let storyboard = UIStoryboard(name: "selectPhotos", bundle: nil)
+//        if let zoomInPictureViewController = storyboard.instantiateViewController(identifier: "ZoomInPictureViewController") as? ZoomInPictureViewController {
+//            zoomInPictureViewController.modalPresentationStyle = .fullScreen
+//            zoomInPictureViewController.imageToDisplay = image
+//            present(zoomInPictureViewController, animated: true, completion: nil)
+//        }
+//    }
     
     @IBAction func clickSubmit(_ sender: UIButton) {
         guard let selectedButton = selectPhotosViewInstance.selectButtons.first(where: { $0.isSelected }),
@@ -116,4 +120,14 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
         navigationController?.pushViewController(detailVC, animated: true)
     }
 
+}
+
+extension UIImage {
+    var correctlyOriented: UIImage? {
+        UIGraphicsBeginImageContextWithOptions(self.size, false, self.scale)
+        self.draw(in: CGRect(origin: .zero, size: self.size))
+        let correctImage = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return correctImage
+    }
 }
