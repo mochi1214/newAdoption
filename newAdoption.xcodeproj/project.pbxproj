@@ -40,7 +40,6 @@
 		11B397C02A7B970800C70499 /* selectPhotos.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 11B3978C2A7B970800C70499 /* selectPhotos.storyboard */; };
 		11B397C12A7B970800C70499 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3978E2A7B970800C70499 /* DetailView.swift */; };
 		11B397C22A7B970800C70499 /* UploadAIImage2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B3978F2A7B970800C70499 /* UploadAIImage2View.swift */; };
-		11B397C32A7B970800C70499 /* UploadAIImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397902A7B970800C70499 /* UploadAIImageView.swift */; };
 		11B397C42A7B970800C70499 /* selectAIImagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397912A7B970800C70499 /* selectAIImagesView.swift */; };
 		11B397C52A7B970800C70499 /* MyTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397932A7B970800C70499 /* MyTabBarController.swift */; };
 		11B397C62A7B970800C70499 /* WKWebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397942A7B970800C70499 /* WKWebViewController.swift */; };
@@ -149,7 +148,6 @@
 		11B3978C2A7B970800C70499 /* selectPhotos.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = selectPhotos.storyboard; sourceTree = "<group>"; };
 		11B3978E2A7B970800C70499 /* DetailView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
 		11B3978F2A7B970800C70499 /* UploadAIImage2View.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UploadAIImage2View.swift; sourceTree = "<group>"; };
-		11B397902A7B970800C70499 /* UploadAIImageView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UploadAIImageView.swift; sourceTree = "<group>"; };
 		11B397912A7B970800C70499 /* selectAIImagesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = selectAIImagesView.swift; sourceTree = "<group>"; };
 		11B397932A7B970800C70499 /* MyTabBarController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyTabBarController.swift; sourceTree = "<group>"; };
 		11B397942A7B970800C70499 /* WKWebViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WKWebViewController.swift; sourceTree = "<group>"; };
@@ -402,7 +400,6 @@
 			children = (
 				11B3978E2A7B970800C70499 /* DetailView.swift */,
 				11B3978F2A7B970800C70499 /* UploadAIImage2View.swift */,
-				11B397902A7B970800C70499 /* UploadAIImageView.swift */,
 				11B397912A7B970800C70499 /* selectAIImagesView.swift */,
 			);
 			path = AI_GenerateImage;
@@ -853,7 +850,6 @@
 				1117A05A2A82380B000A6F18 /* CatAPIResponse.swift in Sources */,
 				11B397B22A7B970800C70499 /* Credentials.swift in Sources */,
 				11B397C22A7B970800C70499 /* UploadAIImage2View.swift in Sources */,
-				11B397C32A7B970800C70499 /* UploadAIImageView.swift in Sources */,
 				11B397CE2A7B970800C70499 /* ZoomInPictureViewController.swift in Sources */,
 				11B397C72A7B970800C70499 /* AdoptionViewController.swift in Sources */,
 				11B397AA2A7B970800C70499 /* CatsData2.swift in Sources */,

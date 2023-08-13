@@ -63,19 +63,18 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
         }
     }
     
-//    @objc func dismissZoomInViewController() {
-//        navigationController?.popViewController(animated: true)
-//    }
-    
     func didTapImageView(_ imageView: UIImageView, withImage image: UIImage) {
-        if let orientedImage = image.correctlyOriented {
-            if let catInfo = matchedCatImages[orientedImage] {
-                showImageWithQuickLook(orientedImage, catName: catInfo.name)
-            } else {
+        if imageView === selectPhotosViewInstance.imageView1 {
+            if let orientedImage = image.correctlyOriented {
                 showImageWithQuickLook(orientedImage, catName: "原圖")
+            }
+        } else {
+            if let catInfo = matchedCatImages[image] {
+                showImageWithQuickLook(image, catName: catInfo.name)
             }
         }
     }
+
     
     func showImageWithQuickLook(_ image: UIImage, catName: String) {
         guard let data = image.pngData() else { return }
