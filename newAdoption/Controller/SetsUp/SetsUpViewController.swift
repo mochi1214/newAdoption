@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseAnalytics
 
 class SetsUpViewController: UIViewController {
     
@@ -59,6 +60,7 @@ class SetsUpViewController: UIViewController {
         ])
 
         self.setChangeIconView = changeIconView
+        setSelectedImageViewBorder(for: setChangeIconView?.defaultCatImageView)
     }
     
     func setupVersionView() {
@@ -100,11 +102,13 @@ class SetsUpViewController: UIViewController {
     @objc func changeIconToDefault() {
         changeAppIcon(to: nil, imageView: setChangeIconView?.defaultCatImageView)
         UserDefaults.standard.set("default", forKey: userDefaultsIconKey)
+        Analytics.logEvent("click_default_Icon", parameters: nil)
     }
 
     @objc func changeIconToBlueCat() {
         changeAppIcon(to: "blueCat", imageView: setChangeIconView?.blueCatImageView)
         UserDefaults.standard.set("blueCat", forKey: userDefaultsIconKey)
+        Analytics.logEvent("click_blueCat_Icon", parameters: nil)
     }
 
     func changeAppIcon(to iconName: String?, imageView: UIImageView?) {
