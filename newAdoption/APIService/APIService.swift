@@ -91,7 +91,8 @@ class APIService {
     }
 
     func getCatsAPI(completion: @escaping ([Cat]?, Error?) -> Void) {
-        let url = URL(string: "http://example.invalid:5000/api/data")!
+        // http://example.invalid:5000/api/data
+        let url = URL(string: "http://example.invalid:8080/api/data")!
         let task = URLSession.shared.dataTask(with: url) { (data, response, error) in
             if let error = error {
                 completion(nil, error)
