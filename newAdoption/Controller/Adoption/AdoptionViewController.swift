@@ -322,11 +322,18 @@ extension AdoptionViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let cat = filteredPets[indexPath.section]
-        let storyboard = UIStoryboard(name: "WKWebView", bundle: nil)
-        if let viewController = storyboard.instantiateViewController(identifier: "WKWebViewController") as? WKWebViewController {
-            viewController.urlString = cat.url
-            navigationController?.pushViewController(viewController, animated: true)
+        if let urlString = cat.url?.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+           let url = URL(string: urlString) {
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
         }
+        
+        // 網頁可能會點到需要登入帳號密碼的地方，會被apple送審拒絕
+        
+//        let storyboard = UIStoryboard(name: "WKWebView", bundle: nil)
+//        if let viewController = storyboard.instantiateViewController(identifier: "WKWebViewController") as? WKWebViewController {
+//            viewController.urlString = cat.url
+//            navigationController?.pushViewController(viewController, animated: true)
+//        }
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
