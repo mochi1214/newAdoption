@@ -228,7 +228,7 @@
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="submit"/>
+                                <buttonConfiguration key="configuration" style="plain" title="詳細資訊"/>
                                 <connections>
                                     <action selector="clickSubmit:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="77l-dJ-t8q"/>
                                 </connections>
