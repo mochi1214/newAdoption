@@ -19,6 +19,8 @@
 		112BF3602A875AEF00900321 /* blueCat@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 112BF35E2A875AEF00900321 /* blueCat@3x.png */; };
 		112BF36C2A8774D500900321 /* Extension-Dispatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112BF36B2A8774D500900321 /* Extension-Dispatch.swift */; };
 		112BF3722A8D029100900321 /* CatPredictResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112BF3712A8D029100900321 /* CatPredictResponse.swift */; };
+		112BF3742A8D159100900321 /* AddTeachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112BF3732A8D159100900321 /* AddTeachView.swift */; };
+		112BF3762A8D15A200900321 /* AddTeachView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 112BF3752A8D15A200900321 /* AddTeachView.xib */; };
 		118CEC902A83830300397A2D /* SetVersionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 118CEC8F2A83830300397A2D /* SetVersionView.xib */; };
 		118CEC922A83831200397A2D /* SetVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118CEC912A83831200397A2D /* SetVersionView.swift */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
@@ -125,6 +127,8 @@
 		112BF35E2A875AEF00900321 /* blueCat@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "blueCat@3x.png"; sourceTree = "<group>"; };
 		112BF36B2A8774D500900321 /* Extension-Dispatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension-Dispatch.swift"; sourceTree = "<group>"; };
 		112BF3712A8D029100900321 /* CatPredictResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatPredictResponse.swift; sourceTree = "<group>"; };
+		112BF3732A8D159100900321 /* AddTeachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTeachView.swift; sourceTree = "<group>"; };
+		112BF3752A8D15A200900321 /* AddTeachView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddTeachView.xib; sourceTree = "<group>"; };
 		118CEC8F2A83830300397A2D /* SetVersionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetVersionView.xib; sourceTree = "<group>"; };
 		118CEC912A83831200397A2D /* SetVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetVersionView.swift; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -404,6 +408,8 @@
 				11B3978E2A7B970800C70499 /* DetailView.swift */,
 				11B3978F2A7B970800C70499 /* UploadAIImage2View.swift */,
 				11B397912A7B970800C70499 /* selectAIImagesView.swift */,
+				112BF3732A8D159100900321 /* AddTeachView.swift */,
+				112BF3752A8D15A200900321 /* AddTeachView.xib */,
 			);
 			path = AI_GenerateImage;
 			sourceTree = "<group>";
@@ -650,6 +656,7 @@
 				11C485532A856F0E0057CC8F /* LaunchScreenCatAnimation.json in Resources */,
 				11B397D82A7BA12400C70499 /* AddLineView.xib in Resources */,
 				11C485512A85673D0057CC8F /* CatLoding.json in Resources */,
+				112BF3762A8D15A200900321 /* AddTeachView.xib in Resources */,
 				11B397C02A7B970800C70499 /* selectPhotos.storyboard in Resources */,
 				11B397D52A7B970800C70499 /* Config.plist in Resources */,
 				1117A0782A83746C000A6F18 /* SetNotificationView.xib in Resources */,
@@ -871,6 +878,7 @@
 				1117A05E2A8338C8000A6F18 /* AnalyticsHelper.swift in Sources */,
 				11B397DD2A7BA82A00C70499 /* NibLoadable.swift in Sources */,
 				11B397B92A7B970800C70499 /* AdoptionTableViewCell.swift in Sources */,
+				112BF3742A8D159100900321 /* AddTeachView.swift in Sources */,
 				11B397C92A7B970800C70499 /* LaunchScreenViewController.swift in Sources */,
 				11B397CA2A7B970800C70499 /* AIGenerateViewController.swift in Sources */,
 				11B397D12A7B970800C70499 /* TabBarController.swift in Sources */,
@@ -1116,7 +1124,7 @@
 				CODE_SIGN_ENTITLEMENTS = newAdoption/newAdoption.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4H6W8BS49M;
 				EXCLUDED_ARCHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1136,7 +1144,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ChiaChen.newAdoption;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1159,7 +1167,7 @@
 				CODE_SIGN_ENTITLEMENTS = newAdoption/newAdoption.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 4H6W8BS49M;
 				EXCLUDED_ARCHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1179,7 +1187,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.0.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ChiaChen.newAdoption;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

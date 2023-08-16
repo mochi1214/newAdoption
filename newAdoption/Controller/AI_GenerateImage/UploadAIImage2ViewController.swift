@@ -97,8 +97,6 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
         
         APIService.shared.fetchCatPrediction(with: image) { (result) in
             if let result = result {
-                print("Predicted Species: \(result)")
-                
                 // 確認回傳結果是否在我們的預期範圍內
                 let expectedResponses = ["黑貓", "白貓", "橘貓", "虎斑貓", "黑白貓", "三花貓", "玳瑁貓"]
                 if expectedResponses.contains(result) {

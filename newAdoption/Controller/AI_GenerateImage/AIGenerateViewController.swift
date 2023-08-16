@@ -16,6 +16,8 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
     
     var selectedImage: UIImage?
     var previewItemURL: URL?
+    var addTeachView: AddTeachView?
+    var translucentView: UIView?
     
     func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
         return previewItemURL != nil ? 1 : 0
@@ -33,6 +35,11 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
         selectPhotosViewInstance.imageView1.image = selectedImage
         
         setImages()
+        let didClickOKbutton = UserDefaults.standard.bool(forKey: "didClickOKbutton")
+
+        if !didClickOKbutton {
+            setupAddTeachView()
+        }
     }
     
     func setImages() {
@@ -90,6 +97,35 @@ class AIGenerateViewController: UIViewController, selectAIImagesViewDelegate, QL
             present(previewController, animated: true, completion: nil)
         } catch {
             print("Error saving image: \(error)")
+        }
+    }
+    
+    func setupAddTeachView() {
+        let backgroundView = UIView()
+        backgroundView.backgroundColor = UIColor.black.withAlphaComponent(0.5)
+        backgroundView.frame = self.view.bounds
+        self.view.addSubview(backgroundView)
+        
+        addTeachView = AddTeachView.fromNib()
+        
+        guard let addTeachView = addTeachView else {
+            return
+        }
+        
+        addTeachView.translatesAutoresizingMaskIntoConstraints = false
+        self.view.addSubview(addTeachView)
+        
+        NSLayoutConstraint.activate([
+            addTeachView.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
+            addTeachView.centerYAnchor.constraint(equalTo: self.view.centerYAnchor),
+            addTeachView.widthAnchor.constraint(equalToConstant: 300),
+            addTeachView.heightAnchor.constraint(equalToConstant: 450)
+        ])
+        
+        addTeachView.closeButtonTapped = { [weak self] in
+            addTeachView.removeFromSuperview()
+            backgroundView.removeFromSuperview()
+            self?.addTeachView = nil
         }
     }
 
