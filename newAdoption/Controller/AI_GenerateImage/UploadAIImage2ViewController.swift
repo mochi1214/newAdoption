@@ -78,6 +78,13 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
         picker.dismiss(animated: true, completion: nil)
     }
     
+    // 紀錄使用者上傳的貓咪種類
+    func updateCatCounter(for catType: String) {
+        let defaults = UserDefaults.standard
+        let currentCount = defaults.integer(forKey: catType)
+        defaults.set(currentCount + 1, forKey: catType)
+    }
+    
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         picker.dismiss(animated: true, completion: nil)
 
@@ -87,6 +94,31 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
 
         setAnimationView()
         tabBarController?.tabBar.isUserInteractionEnabled = false
+        
+        APIService.shared.fetchCatPrediction(with: image) { (result) in
+            if let result = result {
+                print("Predicted Species: \(result)")
+                
+                // 確認回傳結果是否在我們的預期範圍內
+                let expectedResponses = ["黑貓", "白貓", "橘貓", "虎斑貓", "黑白貓", "三花貓", "玳瑁貓"]
+                if expectedResponses.contains(result) {
+                    self.updateCatCounter(for: result)
+                    
+                    // 如果你想要顯示目前的計數
+                    let currentCount = UserDefaults.standard.integer(forKey: result)
+//                    print("\(result) count is now: \(currentCount)")
+
+                    // Logging the event to Analytics
+                    Analytics.logEvent("upload_Image_clicked", parameters: [
+                        "cat_type": result as NSObject,
+                        "cat_count": currentCount as NSObject
+                    ])
+                }
+                
+            } else {
+                print("No response from the server.")
+            }
+        }
 
         APIService.shared.uploadImage(image) { [weak self] (matchedInfo, error) in
             DispatchQueue.main.async {

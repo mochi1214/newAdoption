@@ -86,7 +86,7 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
             buttonTitle = ["全部"]
         case .color:
             titleText = "選擇花色"
-            buttonTitle = ["黑貓", "白貓", "橘貓", "虎斑貓", "賓士貓", "三花貓", "玳瑁貓"]
+            buttonTitle = ["黑貓", "白貓", "橘貓", "虎斑貓", "黑白貓", "三花貓", "玳瑁貓"]
         case .age:
             titleText = "選擇年紀"
             buttonTitle = ["幼貓", "成貓"]

@@ -19,7 +19,7 @@ enum AnalyticsHelper {
             return "click_orangeCat"
         case "虎斑貓":
             return "click_stripedCat"
-        case "賓士貓":
+        case "黑白貓":
             return "click_benzCat"
         case "三花貓":
             return "click_tricolorCat"

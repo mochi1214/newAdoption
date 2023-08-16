@@ -114,11 +114,11 @@
 	{
 		"id" : 8,
 		"name" : "荳荳",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "母貓",
 		"size" : "中型",
-		"coat_color" : "賓士貓",
+		"coat_color" : "黑白貓",
 		"age" : "成貓",
 		"sterilization" : "已結紮",
 		"address" : "桃園市 大溪區",
@@ -210,7 +210,7 @@
 	{
 		"id" : 14,
 		"name" : "Happy",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "中型",
@@ -722,7 +722,7 @@
 	{
 		"id" : 46,
 		"name" : "咕嚕",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "小型",
@@ -754,7 +754,7 @@
 	{
 		"id" : 48,
 		"name" : "貝魯",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "母貓",
 		"size" : "小型",
@@ -1010,7 +1010,7 @@
 	{
 		"id" : 64,
 		"name" : "88",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "母貓",
 		"size" : "小型",
@@ -1714,7 +1714,7 @@
 	{
 		"id" : 108,
 		"name" : "賓士貓",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "小型",
@@ -2082,7 +2082,7 @@
 	{
 		"id" : 131,
 		"name" : "mumu",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "小型",
@@ -2162,7 +2162,7 @@
 	{
 		"id" : 136,
 		"name" : "查理",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "中型",
@@ -2434,7 +2434,7 @@
 	{
 		"id" : 153,
 		"name" : "屁屁",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "中型",
@@ -2562,7 +2562,7 @@
 	{
 		"id" : 161,
 		"name" : "點點",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "母貓",
 		"size" : "小型",
@@ -2834,7 +2834,7 @@
 	{
 		"id" : 178,
 		"name" : "帥哥",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "小型",
@@ -3218,7 +3218,7 @@
 	{
 		"id" : 202,
 		"name" : "皮蛋",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "母貓",
 		"size" : "中型",
@@ -3602,7 +3602,7 @@
 	{
 		"id" : 226,
 		"name" : "菲菲",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "母貓",
 		"size" : "中型",
@@ -3922,7 +3922,7 @@
 	{
 		"id" : 246,
 		"name" : "Oreo",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "小型",
@@ -4082,7 +4082,7 @@
 	{
 		"id" : 256,
 		"name" : "哥哥和年年",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "小型",
@@ -4274,7 +4274,7 @@
 	{
 		"id" : 268,
 		"name" : "咯咯/咩咩",
-		"species" : "賓士貓",
+		"species" : "黑白貓",
 		"type" : "貓",
 		"gender" : "公貓",
 		"size" : "小型",

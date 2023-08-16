@@ -108,6 +108,56 @@ class APIService {
         }
         task.resume()
     }
+
+    func fetchCatPrediction(with image: UIImage, completion: @escaping (String?) -> Void) {
+        guard let url = URL(string: "http://example.invalid:5000/predict") else {
+            completion(nil)
+            return
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        
+        let boundary = "Boundary-\(UUID().uuidString)"
+        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        
+        guard let imageData = image.jpegData(compressionQuality: 0.9) else {
+            print("Error: Could not get jpeg data from image")
+            completion(nil)
+            return
+        }
+        
+        var body = Data()
+        body.append("\r\n--\(boundary)\r\n".data(using: .utf8)!)
+        body.append("Content-Disposition: form-data; name=\"file\"; filename=\"image.jpg\"\r\n".data(using: .utf8)!)
+        body.append("Content-Type: image/jpeg\r\n\r\n".data(using: .utf8)!)
+        body.append(imageData)
+        body.append("\r\n--\(boundary)--\r\n".data(using: .utf8)!)
+
+        request.httpBody = body
+        
+        let session = URLSession.shared
+        let task = session.dataTask(with: request) { (data, response, error) in
+            if let error = error {
+                print("Error: \(error)")
+                completion(nil)
+                return
+            }
+            
+            guard let data = data, let result = String(data: data, encoding: .utf8) else {
+                completion(nil)
+                return
+            }
+            
+            if let decodedData = result.data(using: .utf8),
+               let decodedString = try? JSONDecoder().decode(String.self, from: decodedData) {
+                completion(decodedString)
+            } else {
+                completion(result)
+            }
+        }
+        task.resume()
+    }
     
     func uploadImage(_ image: UIImage, completion: @escaping ([matchInfo]?, Error?) -> Void) {
         guard let url = URL(string: "http://example.invalid:5001/get_similar_images") else {

@@ -71,7 +71,29 @@ class AdoptionTopView: UIView{
     }
     
     func setImages(with cats: [Cat]) {
-        let selectedCats = cats.shuffled().prefix(5)
+        
+        // 取得所有貓的計數
+        let catTypes = ["黑貓", "白貓", "橘貓", "虎斑貓", "黑白貓", "三花貓", "玳瑁貓"]
+        var catCounts: [String: Int] = [:]
+        for catType in catTypes {
+            let count = UserDefaults.standard.integer(forKey: catType)
+            catCounts[catType] = count
+        }
+        
+        // 印出各類型的貓及其計數
+//        for (catType, count) in catCounts {
+//            print("\(catType): \(count) 次")
+//        }
+        
+        let mostCountedCat = catCounts.max { a, b in a.value < b.value }?.key
+
+        var selectedCats: [Cat]
+        if let mostCounted = mostCountedCat {
+            selectedCats = Array(cats.filter { $0.species == mostCounted }.shuffled().prefix(5))
+        } else {
+            selectedCats = Array(cats.shuffled().prefix(5))
+        }
+
         var imageLinks: [ImageLink] = []
 
         let placeholderImage = UIImage(named: "defaultCat")!
