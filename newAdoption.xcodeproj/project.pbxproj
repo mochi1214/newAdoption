@@ -1131,6 +1131,7 @@
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Meowow AI";
 				INFOPLIST_KEY_NSCameraUsageDescription = "需要拍照後給AI模型辨識使用到你的相機";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "在領養或尋找浪浪時可能會需要你現在的位置";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要上傳圖片後給AI模型辨識使用到你的相簿";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要上傳圖片後給AI模型辨識使用到你的相簿";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -1174,6 +1175,7 @@
 				INFOPLIST_FILE = newAdoption/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Meowow AI";
 				INFOPLIST_KEY_NSCameraUsageDescription = "需要拍照後給AI模型辨識使用到你的相機";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "在領養或尋找浪浪時可能會需要你現在的位置";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "需要上傳圖片後給AI模型辨識使用到你的相簿";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要上傳圖片後給AI模型辨識使用到你的相簿";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
