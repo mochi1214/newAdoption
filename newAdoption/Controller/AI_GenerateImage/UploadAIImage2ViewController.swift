@@ -107,10 +107,7 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
 //                    print("\(result) count is now: \(currentCount)")
 
                     // Logging the event to Analytics
-                    Analytics.logEvent("upload_Image_clicked", parameters: [
-                        "cat_type": result as NSObject,
-                        "cat_count": currentCount as NSObject
-                    ])
+                    Analytics.logEvent("user_upload_catType:\(result)", parameters: nil)
                 }
                 
             } else {
