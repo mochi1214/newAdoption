@@ -354,7 +354,7 @@
         <!--Youtube Video View Controller-->
         <scene sceneID="5dT-qP-n2j">
             <objects>
-                <viewController id="VO2-B9-bmN" customClass="YoutubeVideoViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="YoutubeVideoViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="VO2-B9-bmN" customClass="YoutubeVideoViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="BMd-iu-7VL">
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -380,7 +380,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="78e-cP-yZH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2181.1594202898555" y="744.64285714285711"/>
+            <point key="canvasLocation" x="2181" y="794"/>
         </scene>
         <!--精選-->
         <scene sceneID="q3d-f3-end">
