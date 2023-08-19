@@ -18,7 +18,7 @@ class LaunchScreenViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        animation()
+//        animation()
         _ = Timer.scheduledTimer(timeInterval: 2.3, target: self, selector: #selector(someSelector), userInfo: nil, repeats: false)
         
         launchScreenLabel.isHidden = true
