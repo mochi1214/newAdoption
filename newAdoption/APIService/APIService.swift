@@ -90,6 +90,7 @@ class APIService {
         task.resume()
     }
 
+    // 取得資料庫的貓咪資料
     func getCatsAPI(completion: @escaping ([Cat]?, Error?) -> Void) {
         // http://example.invalid:5000/api/data
         let url = URL(string: "http://example.invalid:8080/api/data")!
@@ -109,6 +110,7 @@ class APIService {
         task.resume()
     }
 
+    // 辨識貓咪類型
     func fetchCatPrediction(with image: UIImage, completion: @escaping (String?) -> Void) {
         guard let url = URL(string: "http://example.invalid:5000/predict") else {
             completion(nil)
@@ -159,6 +161,7 @@ class APIService {
         task.resume()
     }
     
+    // 上傳貓咪的圖片，AI模型與資料庫匹配出最符合的3筆資料
     func uploadImage(_ image: UIImage, completion: @escaping ([matchInfo]?, Error?) -> Void) {
         guard let url = URL(string: "http://example.invalid:5001/get_similar_images") else {
                 completion(nil, NSError(domain: "", code: 400, userInfo: [NSLocalizedDescriptionKey: "Invalid URL"]))
@@ -203,8 +206,44 @@ class APIService {
                     completion(nil, jsonError)
                 }
             }
-            task.resume()
+        task.resume()
     }
+    
+    // 將user資料寫入資料庫
+        
+    func sendData(userData: [String: Any], completion: @escaping (Bool, Error?) -> Void) {
+        guard let url = URL(string: "http://example.invalid:5000/api/userdata") else {
+            completion(false, nil)
+            return
+        }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: userData, options: [])
+        
+        let task = URLSession.shared.dataTask(with: request) { (data, response, error) in
+            guard error == nil else {
+                completion(false, error)
+                return
+            }
+            
+            if let httpResponse = response as? HTTPURLResponse {
+                if httpResponse.statusCode == 200 {
+                    completion(true, nil)
+                } else {
+                    if let data = data, let backendError = String(data: data, encoding: .utf8) {
+                        print("Backend error: \(backendError)")
+                    }
+                    completion(false, nil)
+                }
+            } else {
+                completion(false, nil)
+            }
+        }
+        task.resume()
+    }
+
 }
 
 extension APIService {
