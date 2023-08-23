@@ -8,9 +8,10 @@
 import UIKit
 import Kingfisher
 import FirebaseAnalytics
+import OneSignal
 
-class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, AdoptionHeaderViewDelegate {
-    
+class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, AdoptionHeaderViewDelegate, OSSubscriptionObserver {
+   
     @IBOutlet weak var headerView: AdoptionHeaderView!
     @IBOutlet weak var adoptionTopView: AdoptionTopView!
     @IBOutlet weak var tableView: UITableView!
@@ -19,6 +20,8 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
     var pets: [Cat] = []
     var filteredPets: [Cat] = []
     var addLineView: AddLineView?
+    var playerId: String?
+    var isSubscribedToNotifications: Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -35,8 +38,71 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
             setupAddLineView()
         }
         loadCatsDataAPI()
+        
+        // 加入 OneSignal 訂閱觀察者
+        OneSignal.add(self as OSSubscriptionObserver)
+    }
+    
+    func sendUserDataAPI(userData: [String: Any]) {
+        APIService.shared.sendData(userData: userData) { (success, error) in
+            if success {
+                print("Data sent successfully!")
+            } else {
+                print("Failed to send data with error: \(String(describing: error))")
+            }
+        }
+    }
+    
+    func onOSSubscriptionChanged(_ stateChanges: OSSubscriptionStateChanges) {
+        if let playerId = stateChanges.to.userId {
+            self.playerId = playerId
+            print("Player ID: \(playerId)")
+        }
+
+        UNUserNotificationCenter.current().getNotificationSettings { (settings) in
+            switch settings.authorizationStatus {
+            case .authorized, .denied, .provisional, .ephemeral:
+                if let playerId = self.playerId, !playerId.isEmpty {
+                    self.isSubscribedToNotifications = stateChanges.to.isSubscribed
+
+                    let userData = self.fetchUserData()
+                    self.sendUserDataAPI(userData: userData)
+                }
+            default:
+                break
+            }
+        }
     }
 
+    func fetchUserData() -> [String: Any] {
+        let platform = "iOS"
+        let uid = UIDevice.current.identifierForVendor?.uuidString ?? "UnknownUUID"
+        let deviceModel = UIDevice.current.model
+
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        let currentDateTime = Date()
+
+        let lastActive = dateFormatter.string(from: currentDateTime)
+        let dateRegistered = dateFormatter.string(from: currentDateTime)
+
+        let locale = Locale.current.identifier
+        let language = NSLocale.preferredLanguages.first ?? "UnknownLanguage"
+
+        let userData: [String: Any] = [
+            "uid": uid,
+            "platform": platform,
+            "playerId": playerId ?? "",
+            "deviceModel": deviceModel,
+            "lastActive": lastActive,
+            "dateRegistered": dateRegistered,
+            "isSubscribed": isSubscribedToNotifications,
+            "locale": locale,
+            "language": language
+        ]
+        print("Sending the following data to API: \(userData)")
+        return userData
+    }
     
     func filterPets(by category: ButtonType, value: String) {
         switch category {
