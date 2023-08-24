@@ -57,6 +57,8 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         if let playerId = stateChanges.to.userId {
             self.playerId = playerId
             print("Player ID: \(playerId)")
+            
+            OneSignal.sendTag("player_id", value: playerId)
         }
 
         UNUserNotificationCenter.current().getNotificationSettings { (settings) in
@@ -73,6 +75,7 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
             }
         }
     }
+
 
     func fetchUserData() -> [String: Any] {
         let platform = "iOS"
