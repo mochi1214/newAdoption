@@ -9,47 +9,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Zoom In Picture View Controller-->
-        <scene sceneID="CwU-8n-F1X">
-            <objects>
-                <viewController storyboardIdentifier="ZoomInPictureViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="1gQ-Bq-bks" customClass="ZoomInPictureViewController" customModule="newAdoption" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="M3v-ik-WfM">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="F6W-b5-fl6">
-                                <rect key="frame" x="0.0" y="48" width="414" height="814"/>
-                            </imageView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ufw-dn-aUU">
-                                <rect key="frame" x="10" y="58" width="64.5" height="34.5"/>
-                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Done"/>
-                                <connections>
-                                    <action selector="ClickCloseButton:" destination="1gQ-Bq-bks" eventType="touchUpInside" id="WwF-1e-2y7"/>
-                                </connections>
-                            </button>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="yhc-9o-crj"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="F6W-b5-fl6" firstAttribute="top" secondItem="yhc-9o-crj" secondAttribute="top" id="GEN-rz-ooc"/>
-                            <constraint firstItem="ufw-dn-aUU" firstAttribute="leading" secondItem="yhc-9o-crj" secondAttribute="leading" constant="10" id="hnY-mC-fdX"/>
-                            <constraint firstItem="F6W-b5-fl6" firstAttribute="leading" secondItem="yhc-9o-crj" secondAttribute="leading" id="jyL-iM-bo3"/>
-                            <constraint firstItem="yhc-9o-crj" firstAttribute="bottom" secondItem="F6W-b5-fl6" secondAttribute="bottom" id="jza-4p-Qxc"/>
-                            <constraint firstItem="ufw-dn-aUU" firstAttribute="top" secondItem="yhc-9o-crj" secondAttribute="top" constant="10" id="ktC-Kj-gfk"/>
-                            <constraint firstItem="yhc-9o-crj" firstAttribute="trailing" secondItem="F6W-b5-fl6" secondAttribute="trailing" id="wCR-d7-uIG"/>
-                        </constraints>
-                    </view>
-                    <connections>
-                        <outlet property="closeButton" destination="ufw-dn-aUU" id="NCJ-S5-tUW"/>
-                        <outlet property="selectImageView" destination="F6W-b5-fl6" id="dUz-k8-6NA"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="1JG-7i-nO2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2678" y="-374"/>
-        </scene>
         <!--Detail View Controller-->
         <scene sceneID="72n-ih-2mq">
             <objects>
