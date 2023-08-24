@@ -244,6 +244,29 @@ class APIService {
         task.resume()
     }
 
+    // 將user想領養的貓咪資訊寫入資料庫
+    func postUserAdoption(with data: [String: Any], completion: @escaping (Result<String, Error>) -> Void) {
+        guard let url = URL(string: "http://example.invalid/api/user_adoptions") else { return }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: data, options: [])
+
+        let task = URLSession.shared.dataTask(with: request) { (data, response, error) in
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+            if let data = data, let jsonObject = try? JSONSerialization.jsonObject(with: data, options: []) as? [String: Any], let message = jsonObject["message"] as? String {
+                completion(.success(message))
+            } else {
+                completion(.failure(NSError(domain: "Invalid Data", code: 999, userInfo: nil)))
+            }
+        }
+        task.resume()
+    }
+
 }
 
 extension APIService {

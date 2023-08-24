@@ -17,6 +17,7 @@ class DetailView: UIView {
     @IBOutlet weak var ageLabel: UILabel!
     @IBOutlet weak var addressLabel: UILabel!
     @IBOutlet weak var sterilizationLabel: UILabel!
+    @IBOutlet weak var detailsLabel: UILabel!
     @IBOutlet weak var detailsTextView: UITextView!
     
     override func awakeFromNib() {
