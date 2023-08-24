@@ -127,7 +127,8 @@ class DetailViewController: UIViewController, QLPreviewControllerDataSource {
                     "user_phone": phone,
                     "user_email": email,
                     "adoption_application_date": formattedDate,
-                    "cat_id": self.selectedPetInfo?.id ?? 0
+                    "cat_id": self.selectedPetInfo?.id ?? 0,
+                    "uid": UIDevice.current.identifierForVendor?.uuidString ?? "UnknownUUID"
                 ]
 
                APIService.shared.postUserAdoption(with: requestData) { result in
