@@ -8,6 +8,7 @@
 import UIKit
 import Kingfisher
 import FirebaseAnalytics
+import FirebaseRemoteConfig
 import OneSignal
 
 class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, AdoptionHeaderViewDelegate, OSSubscriptionObserver {
@@ -23,14 +24,18 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
     var playerId: String?
     var isSubscribedToNotifications: Bool = false
     
+    private let remoteConfig = RemoteConfig.remoteConfig()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.title = "精選"
+        self.title = "精選2"
         tableView.delegate = self
         tableView.dataSource = self
         adoptionTopView.delegate = self
         headerView.delegate = self
+        
+        fetchValues()
         
         let didClickAddFriendButton = UserDefaults.standard.bool(forKey: "didClickAddFriendButton")
 
@@ -41,6 +46,39 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         
         // 加入 OneSignal 訂閱觀察者
         OneSignal.add(self as OSSubscriptionObserver)
+    }
+    
+    // FirebaseRemoteConfig 測試
+    func fetchValues() {
+        // 設置默認值
+        let defaults: [String: NSObject] = [
+            "change_AdoptionView_title": "精選" as NSObject
+        ]
+        remoteConfig.setDefaults(defaults)
+        
+        let setting = RemoteConfigSettings()
+        setting.minimumFetchInterval = 0
+        remoteConfig.configSettings = setting
+        
+        self.remoteConfig.fetch(withExpirationDuration: 0, completionHandler: { status, error in
+            if status == .success, error == nil {
+                self.remoteConfig.activate(completion: { changed, error  in
+                    guard error == nil else {
+                        print("Error activating config: \(error!.localizedDescription)")
+                        return
+                    }
+                    let value = self.remoteConfig.configValue(forKey: "change_AdoptionView_title").stringValue
+                    print("Fetched:\(value ?? "")")
+                    DispatchQueue.main.async {
+                        self.updateUI(value ?? "精選")
+                    }
+                })
+            }
+        })
+    }
+    
+    func updateUI(_ title: String) {
+        self.title = title
     }
     
     func sendUserDataAPI(userData: [String: Any]) {

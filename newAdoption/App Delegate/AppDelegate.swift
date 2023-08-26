@@ -73,11 +73,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func navigateToYoutubeVideoViewController() {
-        
-        let keyWindow = UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .flatMap { $0.windows }
-            .last { $0.isKeyWindow }
+            
+        var keyWindow: UIWindow?
+            
+        if #available(iOS 13.0, *) {
+            keyWindow = UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .flatMap { $0.windows }
+                .last { $0.isKeyWindow }
+        } else {
+            // Fallback on earlier versions
+            keyWindow = self.window
+        }
 
         if let tabBarController = findTabBarController(from: keyWindow?.rootViewController) {
             tabBarController.selectedIndex = 2
@@ -89,7 +96,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 }
             }
         } else {
-            print("Cannot find UITabBarController.")
+            let additionalData = ["Error": "Cannot find UITabBarController."] // Replace with your actual error data
+            NotificationHelper.handleNotification(additionalData, keyWindow?.rootViewController)
         }
     }
 

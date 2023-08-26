@@ -21,6 +21,7 @@
 		112BF3722A8D029100900321 /* CatPredictResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112BF3712A8D029100900321 /* CatPredictResponse.swift */; };
 		112BF3742A8D159100900321 /* AddTeachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112BF3732A8D159100900321 /* AddTeachView.swift */; };
 		112BF3762A8D15A200900321 /* AddTeachView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 112BF3752A8D15A200900321 /* AddTeachView.xib */; };
+		113D58522A99CD4100BD2B08 /* NotificationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113D58512A99CD4100BD2B08 /* NotificationHelper.swift */; };
 		118CEC902A83830300397A2D /* SetVersionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 118CEC8F2A83830300397A2D /* SetVersionView.xib */; };
 		118CEC922A83831200397A2D /* SetVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118CEC912A83831200397A2D /* SetVersionView.swift */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
@@ -129,6 +130,7 @@
 		112BF3712A8D029100900321 /* CatPredictResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatPredictResponse.swift; sourceTree = "<group>"; };
 		112BF3732A8D159100900321 /* AddTeachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTeachView.swift; sourceTree = "<group>"; };
 		112BF3752A8D15A200900321 /* AddTeachView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddTeachView.xib; sourceTree = "<group>"; };
+		113D58512A99CD4100BD2B08 /* NotificationHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHelper.swift; sourceTree = "<group>"; };
 		118CEC8F2A83830300397A2D /* SetVersionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetVersionView.xib; sourceTree = "<group>"; };
 		118CEC912A83831200397A2D /* SetVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetVersionView.swift; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -278,6 +280,14 @@
 			path = Icon;
 			sourceTree = "<group>";
 		};
+		113D58502A99CD2400BD2B08 /* General */ = {
+			isa = PBXGroup;
+			children = (
+				113D58512A99CD4100BD2B08 /* NotificationHelper.swift */,
+			);
+			path = General;
+			sourceTree = "<group>";
+		};
 		11B397312A7B950300C70499 = {
 			isa = PBXGroup;
 			children = (
@@ -417,6 +427,7 @@
 		11B397922A7B970800C70499 /* Controller */ = {
 			isa = PBXGroup;
 			children = (
+				113D58502A99CD2400BD2B08 /* General */,
 				1117A07D2A837579000A6F18 /* SetsUp */,
 				11B397932A7B970800C70499 /* MyTabBarController.swift */,
 				11B397942A7B970800C70499 /* WKWebViewController.swift */,
@@ -863,6 +874,7 @@
 				11B397C22A7B970800C70499 /* UploadAIImage2View.swift in Sources */,
 				11B397CE2A7B970800C70499 /* ZoomInPictureViewController.swift in Sources */,
 				11B397C72A7B970800C70499 /* AdoptionViewController.swift in Sources */,
+				113D58522A99CD4100BD2B08 /* NotificationHelper.swift in Sources */,
 				11B397AA2A7B970800C70499 /* CatsData2.swift in Sources */,
 				118CEC922A83831200397A2D /* SetVersionView.swift in Sources */,
 				11B397CC2A7B970800C70499 /* Interactor.swift in Sources */,
