@@ -13,6 +13,8 @@ target 'newAdoption' do
 
   pod 'lottie-ios'
 
+  pod 'Firebase/RemoteConfig'
+
   target 'newAdoptionTests' do
     inherit! :search_paths
     # Pods for testing
