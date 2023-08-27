@@ -35,7 +35,7 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         adoptionTopView.delegate = self
         headerView.delegate = self
         
-        fetchValues()
+        fetchRemoteValues()
         
         let didClickAddFriendButton = UserDefaults.standard.bool(forKey: "didClickAddFriendButton")
 
@@ -49,34 +49,14 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
     }
     
     // FirebaseRemoteConfig 測試
-    func fetchValues() {
-        // 設置默認值
-        let defaults: [String: NSObject] = [
-            "change_AdoptionView_title": "精選" as NSObject
-        ]
-        remoteConfig.setDefaults(defaults)
-        
-        let setting = RemoteConfigSettings()
-        setting.minimumFetchInterval = 0
-        remoteConfig.configSettings = setting
-        
-        self.remoteConfig.fetch(withExpirationDuration: 0, completionHandler: { status, error in
-            if status == .success, error == nil {
-                self.remoteConfig.activate(completion: { changed, error  in
-                    guard error == nil else {
-                        print("Error activating config: \(error!.localizedDescription)")
-                        return
-                    }
-                    let value = self.remoteConfig.configValue(forKey: "change_AdoptionView_title").stringValue
-                    print("Fetched:\(value ?? "")")
-                    DispatchQueue.main.async {
-                        self.updateUI(value ?? "精選")
-                    }
-                })
+    func fetchRemoteValues() {
+        FirebaseRemoteConfig.shared.fetchRemoteValues(for: "change_AdoptionView_title") { value in
+            DispatchQueue.main.async {
+                self.updateUI(value ?? "精選")
             }
-        })
+        }
     }
-    
+
     func updateUI(_ title: String) {
         self.title = title
     }

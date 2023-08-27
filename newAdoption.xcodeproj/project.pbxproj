@@ -22,6 +22,7 @@
 		112BF3742A8D159100900321 /* AddTeachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112BF3732A8D159100900321 /* AddTeachView.swift */; };
 		112BF3762A8D15A200900321 /* AddTeachView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 112BF3752A8D15A200900321 /* AddTeachView.xib */; };
 		113D58522A99CD4100BD2B08 /* NotificationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113D58512A99CD4100BD2B08 /* NotificationHelper.swift */; };
+		113D58542A9A709500BD2B08 /* FirebaseRemoteConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113D58532A9A709500BD2B08 /* FirebaseRemoteConfig.swift */; };
 		118CEC902A83830300397A2D /* SetVersionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 118CEC8F2A83830300397A2D /* SetVersionView.xib */; };
 		118CEC922A83831200397A2D /* SetVersionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118CEC912A83831200397A2D /* SetVersionView.swift */; };
 		11B397552A7B950400C70499 /* newAdoptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B397542A7B950400C70499 /* newAdoptionTests.swift */; };
@@ -131,6 +132,7 @@
 		112BF3732A8D159100900321 /* AddTeachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTeachView.swift; sourceTree = "<group>"; };
 		112BF3752A8D15A200900321 /* AddTeachView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AddTeachView.xib; sourceTree = "<group>"; };
 		113D58512A99CD4100BD2B08 /* NotificationHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationHelper.swift; sourceTree = "<group>"; };
+		113D58532A9A709500BD2B08 /* FirebaseRemoteConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseRemoteConfig.swift; sourceTree = "<group>"; };
 		118CEC8F2A83830300397A2D /* SetVersionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SetVersionView.xib; sourceTree = "<group>"; };
 		118CEC912A83831200397A2D /* SetVersionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetVersionView.swift; sourceTree = "<group>"; };
 		11B3973A2A7B950300C70499 /* newAdoption.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = newAdoption.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -284,6 +286,7 @@
 			isa = PBXGroup;
 			children = (
 				113D58512A99CD4100BD2B08 /* NotificationHelper.swift */,
+				113D58532A9A709500BD2B08 /* FirebaseRemoteConfig.swift */,
 			);
 			path = General;
 			sourceTree = "<group>";
@@ -864,6 +867,7 @@
 				11B397C12A7B970800C70499 /* DetailView.swift in Sources */,
 				1117A07C2A83753B000A6F18 /* SetsUpViewController.swift in Sources */,
 				11C485692A8758EA0057CC8F /* SetChangeIconView.swift in Sources */,
+				113D58542A9A709500BD2B08 /* FirebaseRemoteConfig.swift in Sources */,
 				112BF36C2A8774D500900321 /* Extension-Dispatch.swift in Sources */,
 				11B397D22A7B970800C70499 /* AppDelegate.swift in Sources */,
 				11B397D32A7B970800C70499 /* SceneDelegate.swift in Sources */,

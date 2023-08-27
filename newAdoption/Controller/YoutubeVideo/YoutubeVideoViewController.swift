@@ -19,6 +19,7 @@ class YoutubeVideoViewController: UIViewController, UITableViewDelegate, UITable
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        self.title = "寵物影片"
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "YoutubeVideoTableViewCell", bundle: nil), forCellReuseIdentifier: "YoutubeVideoTableViewCell")

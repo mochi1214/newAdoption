@@ -201,7 +201,7 @@
                                                 <color key="backgroundColor" systemColor="systemGray5Color"/>
                                                 <color key="tintColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="花色"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="顏色"/>
                                                 <connections>
                                                     <action selector="clickAllButton:" destination="Cgf-Nd-eB7" eventType="touchUpInside" id="uJK-Cc-tGg"/>
                                                 </connections>
