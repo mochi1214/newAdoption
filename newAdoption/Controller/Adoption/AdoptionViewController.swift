@@ -48,11 +48,14 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         OneSignal.add(self as OSSubscriptionObserver)
     }
     
-    // FirebaseRemoteConfig 測試
     func fetchRemoteValues() {
-        FirebaseRemoteConfig.shared.fetchRemoteValues(for: "change_AdoptionView_title") { value in
+        FirebaseRemoteConfig.shared.fetchRemoteValues(for: "change_AdoptionView_title", type: .string) { value in
             DispatchQueue.main.async {
-                self.updateUI(value ?? "精選")
+                if let title = value as? String {
+                    self.updateUI(title)
+                } else {
+                    self.updateUI("精選")
+                }
             }
         }
     }

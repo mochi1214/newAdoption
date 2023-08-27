@@ -19,6 +19,17 @@ class SetVersionView: UIView, NibLoadable {
         
         setImageViewIcon()
         setversionNumber()
+        fetchRemoteValues()
+    }
+    
+    func fetchRemoteValues() {
+        FirebaseRemoteConfig.shared.fetchRemoteValues(for: "buildNumberLabel", type: .bool) { value in
+            DispatchQueue.main.async {
+                if let shouldHide = value as? Bool {
+                    self.buildNumberLabel.isHidden = shouldHide
+                }
+            }
+        }
     }
     
     func setImageViewIcon() {

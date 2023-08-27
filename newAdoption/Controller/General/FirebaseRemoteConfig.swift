@@ -7,27 +7,32 @@
 
 import FirebaseRemoteConfig
 
+enum ConfigValueType {
+    case string
+    case bool
+    // 可以添加更多類型
+}
+
 class FirebaseRemoteConfig {
     static let shared = FirebaseRemoteConfig()
     private var remoteConfig: RemoteConfig
-    
+
     private init() {
         self.remoteConfig = RemoteConfig.remoteConfig()
-        
+
         let defaults: [String: NSObject] = [
             "change_AdoptionView_title": "精選" as NSObject,
-            "change_catColorButton_title": "花色" as NSObject
-            // 其他預設值...
+            "change_catColorButton_title": "花色" as NSObject,
+            "buildNumberLabel": false as NSObject
         ]
         remoteConfig.setDefaults(defaults)
-        
+
         let setting = RemoteConfigSettings()
         setting.minimumFetchInterval = 0
         remoteConfig.configSettings = setting
     }
     
-    // 使用 key 參數來自定義要獲取的遠程配置值
-    func fetchRemoteValues(for key: String, completion: @escaping (String?) -> Void) {
+    func fetchRemoteValues(for key: String, type: ConfigValueType, completion: @escaping (Any?) -> Void) {
         self.remoteConfig.fetch(withExpirationDuration: 0) { status, error in
             if status == .success, error == nil {
                 self.remoteConfig.activate { changed, error in
@@ -36,7 +41,15 @@ class FirebaseRemoteConfig {
                         completion(nil)
                         return
                     }
-                    let value = self.remoteConfig.configValue(forKey: key).stringValue
+                    
+                    var value: Any?
+                    switch type {
+                    case .string:
+                        value = self.remoteConfig.configValue(forKey: key).stringValue
+                    case .bool:
+                        value = self.remoteConfig.configValue(forKey: key).boolValue
+                    }
+                    
                     print("Fetched: \(value ?? "")")
                     completion(value)
                 }

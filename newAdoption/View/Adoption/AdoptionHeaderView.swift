@@ -37,9 +37,9 @@ class AdoptionHeaderView: UIView {
     }
     
     func fetchRemoteValues() {
-        FirebaseRemoteConfig.shared.fetchRemoteValues(for: "change_catColorButton_title") { buttonTitle in
+        FirebaseRemoteConfig.shared.fetchRemoteValues(for: "change_catColorButton_title", type: .string) { value in
             DispatchQueue.main.async {
-                if let buttonTitle = buttonTitle {
+                if let buttonTitle = value as? String {
                     self.colorButton.setTitle(buttonTitle, for: .normal)
                 }
             }
