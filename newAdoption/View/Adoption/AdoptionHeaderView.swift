@@ -24,6 +24,7 @@ class AdoptionHeaderView: UIView {
     override func awakeFromNib() {
         super.awakeFromNib()
         setupButtonStyles()
+        fetchRemoteValues()
     }
     
     func setupButtonStyles() {
@@ -32,6 +33,16 @@ class AdoptionHeaderView: UIView {
         for button in buttons {
             button?.layer.cornerRadius = 10
             button?.clipsToBounds = true
+        }
+    }
+    
+    func fetchRemoteValues() {
+        FirebaseRemoteConfig.shared.fetchRemoteValues(for: "change_catColorButton_title") { buttonTitle in
+            DispatchQueue.main.async {
+                if let buttonTitle = buttonTitle {
+                    self.colorButton.setTitle(buttonTitle, for: .normal)
+                }
+            }
         }
     }
     
