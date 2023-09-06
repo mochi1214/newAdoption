@@ -130,6 +130,12 @@ PODS:
   - PromisesObjC (2.2.0)
   - PromisesSwift (2.2.0):
     - PromisesObjC (= 2.2.0)
+  - RxCocoa (6.5.0):
+    - RxRelay (= 6.5.0)
+    - RxSwift (= 6.5.0)
+  - RxRelay (6.5.0):
+    - RxSwift (= 6.5.0)
+  - RxSwift (6.5.0)
 
 DEPENDENCIES:
   - Firebase/Analytics
@@ -138,6 +144,8 @@ DEPENDENCIES:
   - Kingfisher (~> 7.0)
   - lottie-ios
   - OneSignalXCFramework (< 4.0, >= 3.0.0)
+  - RxCocoa
+  - RxSwift
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
@@ -160,6 +168,9 @@ SPEC REPOS:
     - OneSignalXCFramework
     - PromisesObjC
     - PromisesSwift
+    - RxCocoa
+    - RxRelay
+    - RxSwift
 
 SPEC CHECKSUMS:
   Firebase: 31d9575c124839fb5abc0db6d39511cc1dab1b85
@@ -181,7 +192,10 @@ SPEC CHECKSUMS:
   OneSignalXCFramework: 4afdd14f6fa769eadf141209037e3eac5890beb9
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
   PromisesSwift: cf9eb58666a43bbe007302226e510b16c1e10959
+  RxCocoa: 94f817b71c07517321eb4f9ad299112ca8af743b
+  RxRelay: 1de1523e604c72b6c68feadedd1af3b1b4d0ecbd
+  RxSwift: 5710a9e6b17f3c3d6e40d6e559b9fa1e813b2ef8
 
-PODFILE CHECKSUM: 7138f527d817d726ad35e7de16d56a87217a725b
+PODFILE CHECKSUM: 0cca8258d5aea56d0f5f3f25007287cbf38d76d7
 
 COCOAPODS: 1.12.1

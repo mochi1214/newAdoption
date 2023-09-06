@@ -15,6 +15,11 @@ target 'newAdoption' do
 
   pod 'Firebase/RemoteConfig'
 
+  pod 'RxSwift'
+
+  pod 'RxCocoa'
+
+
   target 'newAdoptionTests' do
     inherit! :search_paths
     # Pods for testing
