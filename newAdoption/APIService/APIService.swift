@@ -92,9 +92,12 @@ class APIService {
 
     // 取得資料庫的貓咪資料
     func getCatsAPI(completion: @escaping ([Cat]?, Error?) -> Void) {
-        // http://example.invalid:5000/api/data
         let url = URL(string: "http://example.invalid:8080/api/data")!
-        let task = URLSession.shared.dataTask(with: url) { (data, response, error) in
+        let sessionConfig = URLSessionConfiguration.default
+        sessionConfig.timeoutIntervalForRequest = 5
+        let session = URLSession(configuration: sessionConfig)
+        
+        let task = session.dataTask(with: url) { (data, response, error) in
             if let error = error {
                 completion(nil, error)
             } else if let data = data {
@@ -138,7 +141,10 @@ class APIService {
 
         request.httpBody = body
         
-        let session = URLSession.shared
+        let sessionConfig = URLSessionConfiguration.default
+        sessionConfig.timeoutIntervalForRequest = 10
+        let session = URLSession(configuration: sessionConfig)
+
         let task = session.dataTask(with: request) { (data, response, error) in
             if let error = error {
                 print("Error: \(error)")
@@ -160,6 +166,7 @@ class APIService {
         }
         task.resume()
     }
+
     
     // 上傳貓咪的圖片，AI模型與資料庫匹配出最符合的3筆資料
     func uploadImage(_ image: UIImage, completion: @escaping ([matchInfo]?, Error?) -> Void) {

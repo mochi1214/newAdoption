@@ -15,6 +15,7 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
     let animationView = LottieAnimationView(name: "CatLoding")
     
     var translucentView: UIView?
+    var timeoutWorkItem: DispatchWorkItem?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -38,8 +39,6 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
         animationView.play()
     }
 
-
-    
     func setupActivityIndicator() {
         activityIndicator.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(activityIndicator)
@@ -95,23 +94,36 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
         setAnimationView()
         tabBarController?.tabBar.isUserInteractionEnabled = false
         
-        APIService.shared.fetchCatPrediction(with: image) { (result) in
-            if let result = result {
-                // 確認回傳結果是否在我們的預期範圍內
-                let expectedResponses = ["黑貓", "白貓", "橘貓", "虎斑貓", "黑白貓", "三花貓", "玳瑁貓"]
-                if expectedResponses.contains(result) {
-                    self.updateCatCounter(for: result)
-                    
-                    // 如果你想要顯示目前的計數
-                    let currentCount = UserDefaults.standard.integer(forKey: result)
-//                    print("\(result) count is now: \(currentCount)")
-
-                    // Logging the event to Analytics
-                    Analytics.logEvent("user_upload_catType:\(result)", parameters: nil)
-                }
+        // 创建一个在10秒后执行的任务，如果超时则隐藏加载指示器并显示错误提示
+        timeoutWorkItem = DispatchWorkItem { [weak self] in
+            self?.translucentView?.removeFromSuperview()
+            self?.animationView.stop()
+            self?.showErrorAlert(message: "請求超時，無法取得貓咪辨識結果。")
+            self?.tabBarController?.tabBar.isUserInteractionEnabled = true
+        }
+        
+        // 在10秒后执行超时任务
+        DispatchQueue.main.asyncAfter(deadline: .now() + 10, execute: timeoutWorkItem!)
+        
+        APIService.shared.fetchCatPrediction(with: image) { [weak self] (result) in
+            // 如果 API 请求成功或失败，取消超时任务
+            DispatchQueue.main.async {
+                self?.timeoutWorkItem?.cancel()
+                self?.translucentView?.removeFromSuperview()
+                self?.animationView.stop()
+                self?.tabBarController?.tabBar.isUserInteractionEnabled = true
                 
-            } else {
-                print("No response from the server.")
+                if let result = result {
+                    let expectedResponses = ["黑貓", "白貓", "橘貓", "虎斑貓", "黑白貓", "三花貓", "玳瑁貓"]
+                    if expectedResponses.contains(result) {
+                        self?.updateCatCounter(for: result)
+
+                        // Logging the event to Analytics
+                        Analytics.logEvent("user_upload_catType:\(result)", parameters: nil)
+                    }
+                } else {
+                    self?.showErrorAlert(message: "無法取得貓咪辨識結果，請稍後再試。")
+                }
             }
         }
 
@@ -119,7 +131,7 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
             DispatchQueue.main.async {
                 self?.tabBarController?.tabBar.isUserInteractionEnabled = true
                 self?.translucentView?.removeFromSuperview()
-                self?.animationView.removeFromSuperview()
+                self?.animationView.stop()
 
                 if let error = error {
                     print("Error fetching data from API: \(error.localizedDescription)")
@@ -137,5 +149,11 @@ class UploadAIImage2ViewController: UIViewController, UIImagePickerControllerDel
             }
         }
     }
-
+  
+    func showErrorAlert(message: String) {
+        let alert = UIAlertController(title: "錯誤", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "確定", style: .default, handler: nil))
+        self.present(alert, animated: true, completion: nil)
+    }
 }
+

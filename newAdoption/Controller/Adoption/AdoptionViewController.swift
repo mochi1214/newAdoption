@@ -23,6 +23,7 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
     var addLineView: AddLineView?
     var playerId: String?
     var isSubscribedToNotifications: Bool = false
+    var loadingIndicator: UIActivityIndicatorView!
     
     private let remoteConfig = RemoteConfig.remoteConfig()
     
@@ -35,6 +36,7 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         adoptionTopView.delegate = self
         headerView.delegate = self
         
+        addActivityIndicator()
         fetchRemoteValues()
         
         let didClickAddFriendButton = UserDefaults.standard.bool(forKey: "didClickAddFriendButton")
@@ -46,6 +48,13 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
         
         // 加入 OneSignal 訂閱觀察者
         OneSignal.add(self as OSSubscriptionObserver)
+    }
+  
+    func addActivityIndicator() {
+        loadingIndicator = UIActivityIndicatorView(style: .large)
+        loadingIndicator.center = self.view.center
+        loadingIndicator.hidesWhenStopped = true
+        self.view.addSubview(loadingIndicator)
     }
     
     // FirebaseRemoteConfig 測試
@@ -329,7 +338,19 @@ class AdoptionViewController: UIViewController , AdoptionTopViewDelegate, Adopti
 
     
     func loadCatsDataAPI() {
+        loadingIndicator.startAnimating()
+
+        let showLoadingIndicatorWorkItem = DispatchWorkItem { [weak self] in
+            self?.loadingIndicator.startAnimating()
+        }
+      
         APIService.shared.getCatsAPI { [weak self] (cats, error) in
+          
+            showLoadingIndicatorWorkItem.cancel()
+            DispatchQueue.main.async {
+                self?.loadingIndicator.stopAnimating()
+            }
+          
             if let error = error {
                 print("Error occurred while trying to get cats from API: \(error)")
                 self?.loadCatsDataJSON()
